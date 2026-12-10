@@ -1,0 +1,3118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cranberry Stuff | Koleksi Squishy Pilihan</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Display) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Brand Palette (Signature Cranberry & Botanical Solid Colors, No Blended Gradients) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F6F3EC',
+            surface: '#FFFDF9',
+            forest: '#132A23',
+            forestLight: '#1E3E34',
+            cranberry: '#B8334A',
+            cranberryHover: '#9B273B',
+            cranberrySoft: '#FCEBEF',
+            sage: '#5C8D6B',
+            sageHover: '#4B7759',
+            sageSoft: '#E7F1EA',
+            caramel: '#B47F4B',
+            caramelSoft: '#F5ECE1',
+            amber: '#F5B82E',
+            amberSoft: '#FEF5DC',
+            borderline: '#E5DFD3',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #F6F3EC;
+    }
+
+    body {
+      background-color: #F6F3EC;
+      color: #132A23;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Hide horizontal scrollbar on filter pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Announcement Ticker */
+    .ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 2.5rem;
+      animation: tickerSlide 26s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    @keyframes tickerSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Page View Switching with Blur-to-Sharp Focus */
+    .page-view {
+      display: none;
+    }
+    .page-view.active {
+      display: block;
+      animation: pageBlurIn 0.38s var(--smooth) forwards;
+    }
+    @keyframes pageBlurIn {
+      0% {
+        opacity: 0;
+        filter: blur(7px);
+        transform: translateY(10px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Staggered Card Reveal */
+    .card-stagger {
+      opacity: 0;
+      animation: cardReveal 0.44s var(--smooth) forwards;
+    }
+    @keyframes cardReveal {
+      0% {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translateY(14px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Tactile Spring Button */
+    .spring-btn {
+      transition: transform 0.22s var(--bounce), background-color 0.18s ease, box-shadow 0.2s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .spring-btn:hover {
+      transform: translateY(-1px);
+    }
+    .spring-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Cart & Heart Jiggle Animation */
+    .anim-jiggle {
+      animation: cartJiggle 0.45s var(--bounce);
+    }
+    @keyframes cartJiggle {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.12) rotate(-5deg); }
+      55% { transform: scale(1.06) rotate(4deg); }
+      80% { transform: scale(0.98) rotate(-2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* Horizontal Shake (Validation / Max Stock) */
+    .anim-shake {
+      animation: macShake 0.42s ease-in-out;
+    }
+    @keyframes macShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-7px); }
+      38% { transform: translateX(6px); }
+      58% { transform: translateX(-5px); }
+      78% { transform: translateX(3px); }
+    }
+
+    /* Receipt Swap Blur */
+    .receipt-swap {
+      animation: receiptBlurSwap 0.34s var(--smooth);
+    }
+    @keyframes receiptBlurSwap {
+      0% { opacity: 0.25; filter: blur(5px); transform: translateY(6px); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+    }
+
+    /* Modal Backdrop & Sheet Pop */
+    .modal-backdrop {
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      animation: fadeBackdrop 0.22s ease forwards;
+    }
+    @keyframes fadeBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-sheet {
+      animation: modalPop 0.32s var(--smooth) forwards;
+    }
+    @keyframes modalPop {
+      0% { opacity: 0; filter: blur(6px); transform: translateY(18px) scale(0.96); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+    }
+
+    /* Floating Cart Entrance */
+    .floating-bar-in {
+      animation: floatSlideUp 0.34s var(--bounce) forwards;
+    }
+    @keyframes floatSlideUp {
+      0% { opacity: 0; filter: blur(4px); transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+    }
+
+    /* Stamp Slam Animation on Collector Pass */
+    .stamp-slam {
+      animation: stampImpact 0.52s var(--bounce) both;
+    }
+    @keyframes stampImpact {
+      0% { opacity: 0; transform: scale(1.6) rotate(-16deg); }
+      65% { opacity: 1; transform: scale(0.92) rotate(4deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-5deg); }
+    }
+
+    /* Gentle Bonus Wiggle for Stamp #5 */
+    .bonus-wiggle {
+      animation: bonusBounce 2.8s ease-in-out infinite;
+    }
+    @keyframes bonusBounce {
+      0%, 72%, 100% { transform: rotate(0deg) scale(1); }
+      78% { transform: rotate(-6deg) scale(1.06); }
+      84% { transform: rotate(6deg) scale(1.06); }
+      90% { transform: rotate(-3deg) scale(1.03); }
+    }
+
+    /* Live Online Pulse for Admin / Help Tab */
+    .live-dot-pulse {
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 184, 46, 0.7); }
+      55% { box-shadow: 0 0 0 6px rgba(245, 184, 46, 0); }
+    }
+
+    /* Spotlight Ring when Mood Matcher picks products */
+    .card-spotlight {
+      box-shadow: 0 0 0 3px #B8334A, 0 20px 34px -14px rgba(184, 51, 74, 0.28) !important;
+      border-color: #B8334A !important;
+      animation: moodPop 0.55s var(--bounce);
+    }
+    @keyframes moodPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.02) translateY(-5px); }
+      100% { transform: scale(1); }
+    }
+
+    /* Confetti Particle (Solid Brand Dots) */
+    .confetti-dot {
+      position: fixed;
+      z-index: 95;
+      pointer-events: none;
+      animation: confettiPop 0.95s var(--smooth) forwards;
+    }
+    @keyframes confettiPop {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.6) rotate(0deg); }
+      75% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot)); }
+    }
+
+    /* Desktop Dock Hover Lift */
+    .dock-btn {
+      transition: transform 0.24s var(--bounce), background-color 0.18s ease, color 0.18s ease;
+    }
+    @media (hover: hover) {
+      .dock-btn:hover {
+        transform: translateY(-3px) scale(1.04);
+      }
+    }
+
+    /* Clean Print Receipt Mode */
+    @media print {
+      body * { visibility: hidden; }
+      #printable-receipt, #printable-receipt * { visibility: visible; }
+      #printable-receipt {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 1px solid #132A23 !important;
+      }
+      .no-print { display: none !important; }
+    }
+
+    /* Hide floating Netlify badge so mobile dock stays unobstructed */
+    a[href*="netlify.com"],
+    [class*="netlify-badge"],
+    [id*="netlify-badge"] {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-cranberry selection:text-white">
+
+  <!-- ==================== TOP ANNOUNCEMENT TICKER ==================== -->
+  <div class="bg-cranberry text-white text-[11px] sm:text-xs font-semibold py-2">
+    <div class="ticker-wrap">
+      <div class="ticker-track">
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber"></span> Promo Pelajar &amp; Mahasiswa: Ambil 3+ pcs Otomatis Hemat Rp 5.000!</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> Bisa Patungan Sekelas / Sekos biar Hemat Ongkir</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber"></span> 100% Foto Asli &amp; Dicek Kondisi Sebelum Dikirim</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> Kumpulkan 5 Stempel di Rekap Saya untuk Bonus Kolektor</span>
+        <!-- Seamless Loop Duplicate -->
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber"></span> Promo Pelajar &amp; Mahasiswa: Ambil 3+ pcs Otomatis Hemat Rp 5.000!</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> Bisa Patungan Sekelas / Sekos biar Hemat Ongkir</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-amber"></span> 100% Foto Asli &amp; Dicek Kondisi Sebelum Dikirim</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-white"></span> Kumpulkan 5 Stempel di Rekap Saya untuk Bonus Kolektor</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-borderline">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Signature Cranberry Brand Identity -->
+      <button onclick="navigateTo('katalog')" class="flex items-center gap-2.5 text-left group cursor-pointer">
+        <div class="w-10 h-10 rounded-2xl bg-cranberry text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+          <!-- Custom Cranberry SVG Emblem -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 6.5a6.8 6.8 0 1 0 0 13.6 6.8 6.8 0 0 0 0-13.6Z" />
+            <path d="M12 6.5c0-2 1.6-3.5 4-4" stroke="#F5B82E" />
+            <path d="M12 6.5c-.6-1.6-2-2.5-3.6-2.5" stroke="#E7F1EA" />
+            <circle cx="9.6" cy="12" r="0.9" fill="#F5B82E" stroke="none" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-forest block leading-none">Cranberry Stuff</span>
+          <span class="text-[11px] font-semibold text-cranberry block mt-0.5">Squishy &amp; Desk Buddy</span>
+        </div>
+      </button>
+
+      <!-- Desktop Segmented Tab Control -->
+      <nav class="hidden md:flex items-center bg-surface border border-borderline rounded-full p-1 shadow-xs gap-0.5">
+        <button onclick="navigateTo('katalog')" data-nav="katalog" class="nav-pill px-4 py-1.5 rounded-full text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="7" height="7" x="3" y="3" rx="1.5" />
+            <rect width="7" height="7" x="14" y="3" rx="1.5" />
+            <rect width="7" height="7" x="14" y="14" rx="1.5" />
+            <rect width="7" height="7" x="3" y="14" rx="1.5" />
+          </svg>
+          <span>Katalog</span>
+        </button>
+        <button onclick="navigateTo('pesan')" data-nav="pesan" class="nav-pill px-4 py-1.5 rounded-full text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span>Pesan</span>
+          <span id="nav-cart-badge" class="hidden text-[11px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber text-forest">0</span>
+        </button>
+        <button onclick="navigateTo('rekap')" data-nav="rekap" class="nav-pill px-4 py-1.5 rounded-full text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+            <path d="M8 7h8" />
+            <path d="M8 11h8" />
+          </svg>
+          <span>Rekap Saya</span>
+          <span id="nav-rekap-badge" class="hidden text-[11px] font-extrabold px-1.5 py-0.5 rounded-full bg-cranberry text-white">0</span>
+        </button>
+        <button onclick="navigateTo('bantuan')" data-nav="bantuan" class="nav-pill px-4 py-1.5 rounded-full text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="live-dot-pulse inline-flex rounded-full h-2 w-2 bg-amber"></span>
+          </span>
+          <span>Bantuan &amp; Chat</span>
+        </button>
+      </nav>
+
+      <!-- Header Right Actions: Wishlist Counter + Quick Cart -->
+      <div class="flex items-center gap-2">
+        <button id="header-wishlist-btn" onclick="openWishlistFilter()" title="Lihat Daftar Incaran" class="spring-btn bg-surface hover:bg-cranberrySoft border border-borderline text-cranberry text-xs font-bold px-3 py-2 rounded-full flex items-center gap-1.5 shadow-xs cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span id="header-wishlist-count">0</span>
+        </button>
+
+        <button id="header-cart-btn" onclick="navigateTo('pesan')" class="spring-btn bg-forest hover:bg-forestLight text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2 rounded-full flex items-center gap-2 shadow-xs cursor-pointer">
+          <svg class="w-4 h-4 shrink-0 text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span id="header-cart-text">0 pcs</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 pb-36">
+
+    <!-- ==================== PAGE 1: KATALOG ==================== -->
+    <section id="page-katalog" class="page-view active">
+      <!-- Signature Overlapping Editorial Hero Sheet -->
+      <div class="rounded-[28px] overflow-hidden border border-borderline bg-forest text-white shadow-xs mb-6">
+        <div class="px-5 sm:px-8 pt-6 sm:pt-7 pb-11 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div class="max-w-xl">
+            <div class="inline-flex items-center gap-2 bg-forestLight border border-white/15 text-amber text-[11px] font-extrabold px-3 py-1 rounded-full mb-3">
+              <span>Ready Stock</span>
+              <span class="w-1 h-1 rounded-full bg-cranberry"></span>
+              <span>Ramah Kantong Pelajar &amp; Mahasiswa</span>
+            </div>
+            <h1 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight tracking-tight">
+              Teman Empuk Buat Nugas, Estetik Buat Meja Belajar &amp; Kosanmu.
+            </h1>
+            <p class="text-xs sm:text-sm text-white/80 mt-2.5 leading-relaxed">
+              Pilih 4 squishy pilihan mulai Rp 35.000. Bisa simpan favorit dulu sambil tunggu uang saku, atau ajak patungan teman sekelas biar langsung dapat potongan Rp 5.000!
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button onclick="scrollToCatalogGrid()" class="spring-btn bg-amber hover:bg-amber/90 text-forest text-xs sm:text-sm font-extrabold px-5 py-3 rounded-full inline-flex items-center gap-2 cursor-pointer">
+              <span>Lihat 4 Varian</span>
+              <span>↓</span>
+            </button>
+            <button onclick="addCompleteSet()" class="spring-btn bg-cranberry hover:bg-cranberryHover text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-full cursor-pointer">
+              Angkut 1 Set (-Rp 5rb)
+            </button>
+          </div>
+        </div>
+
+        <!-- Overlapping Cream-White Filter Bar -->
+        <div class="bg-surface text-forest rounded-t-[28px] -mt-5 px-4 sm:px-7 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+            <button onclick="setCatalogFilter('all')" data-filter="all" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer">
+              Semua (4)
+            </button>
+            <button onclick="setCatalogFilter('bestseller')" data-filter="bestseller" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer">
+              Paling Laris
+            </button>
+            <button onclick="setCatalogFilter('unik')" data-filter="unik" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer">
+              Unik &amp; Viral
+            </button>
+            <button onclick="setCatalogFilter('antistress')" data-filter="antistress" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer">
+              Anti-Stres
+            </button>
+            <button onclick="setCatalogFilter('wishlist')" data-filter="wishlist" id="filter-chip-wishlist" class="filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer">
+              ♥ Favoritku (0)
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+            <span class="text-[11px] font-bold text-caramel">Urutkan:</span>
+            <select id="sort-select" onchange="handleSortChange(this.value)" class="bg-canvas border border-borderline text-forest text-xs font-bold rounded-full px-3 py-1.5 outline-none focus:border-cranberry cursor-pointer">
+              <option value="default">Rekomendasi</option>
+              <option value="price-asc">Harga Termurah</option>
+              <option value="price-desc">Harga Tertinggi</option>
+              <option value="popular">Terlaris</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Bundle Progress Bar (Appears once cart has items) -->
+      <div id="catalog-bundle-bar" class="mb-5"></div>
+
+      <!-- Interactive Student & Campus Mood Matcher -->
+      <div class="bg-surface border border-borderline rounded-[24px] p-4 sm:p-5 mb-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-cranberry">Cari Sesuai Mood Kamu</p>
+          <p class="font-display font-bold text-sm sm:text-base text-forest mt-0.5">Lagi butuh teman squishy buat momen yang mana?</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="spotlightMood('stress')" data-mood="stress" class="mood-btn spring-btn bg-canvas hover:bg-cranberrySoft border border-borderline text-forest text-xs font-bold px-3.5 py-2 rounded-full cursor-pointer">
+            Teman Begadang Tugas / Skripsi
+          </button>
+          <button onclick="spotlightMood('aesthetic')" data-mood="aesthetic" class="mood-btn spring-btn bg-canvas hover:bg-cranberrySoft border border-borderline text-forest text-xs font-bold px-3.5 py-2 rounded-full cursor-pointer">
+            Unik Buat Foto &amp; Meja Kos
+          </button>
+          <button onclick="spotlightMood('gift')" data-mood="gift" class="mood-btn spring-btn bg-canvas hover:bg-cranberrySoft border border-borderline text-forest text-xs font-bold px-3.5 py-2 rounded-full cursor-pointer">
+            Kado Ulang Tahun Bestie
+          </button>
+        </div>
+      </div>
+
+      <!-- 2x2 Symmetrical Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6"></div>
+
+      <!-- Persuasive Complete Collector Set Card -->
+      <div id="complete-set-banner" class="mt-6"></div>
+
+      <!-- Social Proof: Pelajar & Mahasiswa Reviews -->
+      <div class="mt-7">
+        <div class="flex items-end justify-between gap-3 mb-3.5">
+          <div>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-cranberry">Review Pembeli Asli</p>
+            <h2 class="font-display font-bold text-lg sm:text-xl text-forest">Kenapa Pelajar &amp; Mahasiswa Suka Belanja di Sini?</h2>
+          </div>
+          <span class="hidden sm:inline-flex items-center gap-1.5 bg-surface border border-borderline text-forest text-xs font-bold px-3 py-1.5 rounded-full">
+            <span class="text-amber">★★★★★</span> 4.9 / 5.0
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-surface border border-borderline rounded-[24px] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-bold text-amber">★★★★★</span>
+                <span class="text-[10px] font-bold bg-amberSoft text-forest px-2.5 py-0.5 rounded-full">Butter Squishy</span>
+              </div>
+              <p class="text-xs text-forest/80 leading-relaxed">"Asli empuk banget dan slow rising-nya awet! Ditaruh di meja kos sambil ngerjain deadline jadi nggak gampang panik. Packingnya rapi aman."</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-borderline flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-cranberry text-white font-display font-bold text-xs flex items-center justify-center">R</div>
+              <div>
+                <p class="text-xs font-bold text-forest">Rania A.</p>
+                <p class="text-[11px] text-caramel font-medium">Mahasiswi Semester 5 • Beli 3 pcs</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-forest text-white border border-forestLight rounded-[24px] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-bold text-amber">★★★★★</span>
+                <span class="text-[10px] font-bold bg-cranberry text-white px-2.5 py-0.5 rounded-full">Crunchy Mango</span>
+              </div>
+              <p class="text-xs text-white/85 leading-relaxed">"Mangganya beneran berubah dari hijau ke kuning pas dipegang! Temen sekelas langsung ikutan patungan 4 orang biar kena diskon Rp 5rb."</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/15 flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-amber text-forest font-display font-bold text-xs flex items-center justify-center">D</div>
+              <div>
+                <p class="text-xs font-bold text-white">Dira K.</p>
+                <p class="text-[11px] text-white/65 font-medium">Pelajar SMA • Kolektor 4/4</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-borderline rounded-[24px] p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-bold text-amber">★★★★★</span>
+                <span class="text-[10px] font-bold bg-sageSoft text-forest px-2.5 py-0.5 rounded-full">NeeDoh Cube</span>
+              </div>
+              <p class="text-xs text-forest/80 leading-relaxed">"Webnya sat-set banget, nggak pakai bikin akun segala. Tinggal pilih, cek patungan, langsung keluar struk digital &amp; kirim WA admin."</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-borderline flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-sage text-white font-display font-bold text-xs flex items-center justify-center">N</div>
+              <div>
+                <p class="text-xs font-bold text-forest">Nayla P.</p>
+                <p class="text-[11px] text-caramel font-medium">Anak Kos • Repeat Order</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: PESAN (CHECKOUT RINGKAS + PATUNGAN) ==================== -->
+    <section id="page-pesan" class="page-view">
+      <div id="checkout-container"></div>
+    </section>
+
+    <!-- ==================== PAGE 3: REKAP SAYA (COLLECTOR PASS + STRUK) ==================== -->
+    <section id="page-rekap" class="page-view">
+      <div id="rekap-container"></div>
+    </section>
+
+    <!-- ==================== PAGE 4: BANTUAN & CHAT ==================== -->
+    <section id="page-bantuan" class="page-view">
+      <!-- Overlapping Hero Sheet -->
+      <div class="rounded-[28px] overflow-hidden border border-borderline bg-forest text-white shadow-xs mb-6">
+        <div class="px-5 sm:px-8 pt-6 sm:pt-7 pb-11 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div class="max-w-xl">
+            <div class="inline-flex items-center gap-2 bg-forestLight border border-white/15 text-amber text-[11px] font-extrabold px-3 py-1 rounded-full mb-3">
+              <span class="live-dot-pulse w-2 h-2 rounded-full bg-amber"></span>
+              Admin Aktif • Jam Layanan 09.00 - 21.00 WIB
+            </div>
+            <h1 class="font-display font-bold text-2xl sm:text-4xl leading-tight">
+              Mau Tanya Stok, Ongkir, atau Patungan Kelas? Chat Admin Aja!
+            </h1>
+            <p class="text-xs sm:text-sm text-white/80 mt-2.5 leading-relaxed">
+              Jangan sungkan chat ya! Mulai dari cek warna ready, estimasi ongkir ke kosan/rumah, konfirmasi QRIS, sampai minta rekomendasi kado buat teman.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button onclick="openQuickWhatsApp('Halo Admin Cranberry Stuff! Saya mau tanya-tanya soal squishy yang ready hari ini ya.')" class="spring-btn bg-amber hover:bg-amber/90 text-forest text-xs sm:text-sm font-extrabold px-5 py-3 rounded-full inline-flex items-center gap-2 cursor-pointer">
+              <span>Chat WhatsApp Sekarang</span>
+              <span>→</span>
+            </button>
+            <button onclick="copyText('081288467883', 'Nomor WhatsApp admin disalin!')" class="spring-btn bg-cranberry hover:bg-cranberryHover text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-full cursor-pointer">
+              Salin No. WA
+            </button>
+          </div>
+        </div>
+
+        <!-- Overlapping White Guarantee Strip -->
+        <div class="bg-surface text-forest rounded-t-[28px] -mt-5 px-4 sm:px-7 py-4 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-2xl bg-cranberrySoft text-cranberry flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold leading-tight truncate">100% Real Pict</p>
+              <p class="text-[10px] text-caramel font-medium truncate">Sesuai foto katalog</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-2xl bg-amberSoft text-forest flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold leading-tight truncate">Packing Aman</p>
+              <p class="text-[10px] text-caramel font-medium truncate">Dicek sebelum kirim</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-2xl bg-sageSoft text-forest flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold leading-tight truncate">Bayar Fleksibel</p>
+              <p class="text-[10px] text-caramel font-medium truncate">QRIS, E-Wallet, Bank</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-2xl bg-caramelSoft text-caramel flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-xs font-bold leading-tight truncate">Fast Response</p>
+              <p class="text-[10px] text-caramel font-medium truncate">Rata-rata &lt; 10 menit</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Langkah Belanja Anti-Ribet -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 mb-6">
+        <div class="bg-surface border border-borderline rounded-[24px] p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-9 h-9 rounded-full bg-cranberry text-white font-display font-bold flex items-center justify-center">1</div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-cranberrySoft text-cranberry px-2.5 py-1 rounded-full">Step Awal</span>
+          </div>
+          <h3 class="font-display font-bold text-base text-forest">Pilih atau Simpan Favorit</h3>
+          <p class="text-xs text-forest/70 mt-1.5 leading-relaxed">Cek detail tekstur &amp; foto asli di Katalog. Ambil 3+ pcs (boleh patungan teman) otomatis hemat <strong>Rp 5.000</strong>.</p>
+        </div>
+        <div class="bg-surface border border-borderline rounded-[24px] p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-9 h-9 rounded-full bg-sage text-white font-display font-bold flex items-center justify-center">2</div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-sageSoft text-forest px-2.5 py-1 rounded-full">Praktis</span>
+          </div>
+          <h3 class="font-display font-bold text-base text-forest">Isi Data &amp; Pilih Bayar</h3>
+          <p class="text-xs text-forest/70 mt-1.5 leading-relaxed">Isi nama, nomor WA, dan alamat kos/rumah di halaman <strong>Pesan</strong>. Pilih QRIS, GoPay, OVO, DANA, atau Transfer Bank.</p>
+        </div>
+        <div class="bg-surface border border-borderline rounded-[24px] p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-9 h-9 rounded-full bg-forest text-amber font-display font-bold flex items-center justify-center">3</div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider bg-amberSoft text-forest px-2.5 py-1 rounded-full">Otomatis</span>
+          </div>
+          <h3 class="font-display font-bold text-base text-forest">Konfirmasi WA &amp; Rekap</h3>
+          <p class="text-xs text-forest/70 mt-1.5 leading-relaxed">Kirim pesan otomatis ke WhatsApp Admin. Struk digital &amp; stempel kolektor langsung tercatat rapi di menu <strong>Rekap Saya</strong>.</p>
+        </div>
+      </div>
+
+      <!-- Baris Sejajar: FAQ (Kiri) & Admin Desk (Kanan) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+        <!-- Left Column: FAQ Card -->
+        <div class="lg:col-span-7 bg-surface border border-borderline rounded-[28px] p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <h2 class="font-display font-bold text-base sm:text-lg text-forest">Pertanyaan yang Sering Ditanyakan</h2>
+              <span class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider bg-cranberrySoft text-cranberry px-2.5 py-1 rounded-full">FAQ</span>
+            </div>
+            <div id="faq-list" class="divide-y divide-borderline"></div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-borderline flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-forest/70">
+            <span>Belum ketemu jawaban yang kamu cari?</span>
+            <button onclick="openQuickWhatsApp('Halo Admin Cranberry Stuff! Saya mau tanya sesuatu nih.')" class="text-left sm:text-right font-extrabold text-cranberry hover:text-cranberryHover underline underline-offset-2 cursor-pointer">
+              Tanya langsung ke Admin WA →
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Admin Contact Person Desk -->
+        <div class="lg:col-span-5 bg-forest text-white rounded-[28px] p-5 sm:p-6 border border-forestLight flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-cranberry text-white font-display font-bold text-lg flex items-center justify-center shrink-0">
+                CS
+              </div>
+              <div class="min-w-0">
+                <h2 class="font-display font-bold text-base sm:text-lg leading-tight truncate">Admin Cranberry Stuff</h2>
+                <p class="text-[11px] text-amber font-semibold flex items-center gap-1.5 mt-0.5">
+                  <span class="w-2 h-2 rounded-full bg-amber inline-block shrink-0"></span>
+                  Online • Siap Bantu Pesananmu
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-forestLight border border-white/10 rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-[11px] text-white/65 font-medium">WhatsApp Resmi</p>
+                <p class="font-display font-bold text-sm sm:text-base text-amber mt-0.5 truncate">+62 812-8846-7883</p>
+              </div>
+              <button onclick="copyText('081288467883', 'Nomor WhatsApp admin disalin')" class="spring-btn shrink-0 bg-surface text-forest text-xs font-bold px-3.5 py-1.5 rounded-full cursor-pointer">
+                Salin
+              </button>
+            </div>
+
+            <p class="text-[11px] font-bold uppercase tracking-wider text-white/60 mt-5 mb-2.5">Pilih Topik Chat Cepat (1 Klik):</p>
+
+            <div class="space-y-2.5">
+              <button onclick="openQuickWhatsApp('Halo Admin Cranberry Stuff! Saya mau tanya stok & warna squishy yang ready hari ini ya.')" class="spring-btn w-full bg-amber hover:bg-amber/90 text-forest font-bold text-xs sm:text-sm py-3 px-4 rounded-2xl flex items-center justify-between gap-2 text-left cursor-pointer">
+                <span>Cek Stok &amp; Warna Ready Hari Ini</span>
+                <span class="shrink-0">→</span>
+              </button>
+              <button onclick="openQuickWhatsApp('Halo Admin Cranberry Stuff! Saya mau kirim bukti transfer / pembayaran QRIS untuk pesanan saya ya.')" class="spring-btn w-full bg-cranberry hover:bg-cranberryHover text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-2xl flex items-center justify-between gap-2 text-left cursor-pointer">
+                <span>Konfirmasi Bukti Bayar / QRIS</span>
+                <span class="shrink-0">→</span>
+              </button>
+              <button onclick="openQuickWhatsApp('Halo Admin Cranberry Stuff! Mau tanya estimasi ongkir dan cara order patungan bareng teman sekelas/sekos ya.')" class="spring-btn w-full bg-forestLight hover:bg-white/15 border border-white/15 text-white font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-2xl flex items-center justify-between gap-2 text-left cursor-pointer">
+                <span>Tanya Ongkir / Patungan Kelas</span>
+                <span class="shrink-0">→</span>
+              </button>
+              <button onclick="openQuickWhatsApp('Halo Admin Cranberry Stuff! Saya sudah mengumpulkan stempel kolektor di Rekap Saya, mau tanya info bonusnya ya!')" class="spring-btn w-full bg-forestLight hover:bg-white/15 border border-white/15 text-white font-semibold text-xs sm:text-sm py-2.5 px-4 rounded-2xl flex items-center justify-between gap-2 text-left cursor-pointer">
+                <span>Tanya / Klaim Bonus Stempel #5</span>
+                <span class="shrink-0">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-white/70">
+            <span>Layanan Setiap Hari</span>
+            <span class="font-bold text-amber">09.00 - 21.00 WIB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Bonus Panduan Kolektor -->
+      <div class="mt-5 sm:mt-6 bg-cranberrySoft border border-cranberry/20 rounded-[28px] p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-cranberry">Bonus Panduan Kolektor</p>
+            <h3 class="font-display font-bold text-base sm:text-lg text-forest">Tips Merawat Squishy Biar Awet &amp; Tetap Empuk</h3>
+          </div>
+          <span class="self-start sm:self-auto text-[11px] font-bold bg-surface text-cranberry border border-cranberry/20 px-3 py-1 rounded-full">
+            3 Aturan Simpel
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-surface border border-cranberry/15 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="w-7 h-7 rounded-xl bg-cranberry text-white font-display font-extrabold text-xs inline-flex items-center justify-center mb-2.5">1</span>
+              <p class="font-display font-bold text-sm text-forest mb-1">Tangan Bersih &amp; Kering</p>
+              <p class="text-xs text-forest/75 leading-relaxed">Mainkan dengan tangan bersih agar permukaan squishy nggak cepat kusam, berdebu, atau terasa lengket.</p>
+            </div>
+          </div>
+          <div class="bg-surface border border-cranberry/15 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="w-7 h-7 rounded-xl bg-sage text-white font-display font-extrabold text-xs inline-flex items-center justify-center mb-2.5">2</span>
+              <p class="font-display font-bold text-sm text-forest mb-1">Hindari Kuku Tajam</p>
+              <p class="text-xs text-forest/75 leading-relaxed">Remas memakai telapak jari, bukan mencubit dengan kuku agar bahan tidak mudah robek atau berbekas.</p>
+            </div>
+          </div>
+          <div class="bg-surface border border-cranberry/15 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="w-7 h-7 rounded-xl bg-forest text-amber font-display font-extrabold text-xs inline-flex items-center justify-center mb-2.5">3</span>
+              <p class="font-display font-bold text-sm text-forest mb-1">Simpan di Kemasan</p>
+              <p class="text-xs text-forest/75 leading-relaxed">Masukkan kembali ke plastik atau box mika setelah dimainkan dan jauhkan dari paparan sinar matahari langsung.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FLOATING CART SUMMARY BAR (KHUSUS KATALOG) ==================== -->
+  <div id="floating-cart-bar" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-md no-print">
+    <div class="floating-bar-in bg-forest text-white border border-forestLight rounded-2xl px-4 py-3 shadow-xl flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p id="floating-cart-qty" class="text-[11px] font-bold text-amber leading-tight">0 item di keranjang</p>
+        <p id="floating-cart-total" class="font-display font-extrabold text-base text-white leading-tight mt-0.5">Rp 0</p>
+      </div>
+      <button onclick="navigateTo('pesan')" class="spring-btn shrink-0 bg-cranberry hover:bg-cranberryHover text-white text-xs font-extrabold px-4 py-2.5 rounded-xl cursor-pointer">
+        Lanjut Pesan →
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== BOTTOM FLOATING DOCK NAVIGATION ==================== -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md no-print">
+    <nav class="bg-surface/95 backdrop-blur-md border border-borderline rounded-2xl p-1.5 shadow-lg grid grid-cols-4 gap-1">
+      <button onclick="navigateTo('katalog')" data-dock="katalog" class="dock-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-semibold cursor-pointer">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="7" height="7" x="3" y="3" rx="1.5" />
+          <rect width="7" height="7" x="14" y="3" rx="1.5" />
+          <rect width="7" height="7" x="14" y="14" rx="1.5" />
+          <rect width="7" height="7" x="3" y="14" rx="1.5" />
+        </svg>
+        <span class="text-[11px]">Katalog</span>
+      </button>
+
+      <button onclick="navigateTo('pesan')" data-dock="pesan" class="dock-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-semibold cursor-pointer">
+        <span id="dock-cart-badge" class="hidden absolute top-1 right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-amber text-forest text-[10px] font-extrabold flex items-center justify-center">0</span>
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+          <path d="M3 6h18" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <span class="text-[11px]">Pesan</span>
+      </button>
+
+      <button onclick="navigateTo('rekap')" data-dock="rekap" class="dock-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-semibold cursor-pointer">
+        <span id="dock-rekap-badge" class="hidden absolute top-1 right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-cranberry text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
+          <path d="M8 7h8" />
+          <path d="M8 11h8" />
+        </svg>
+        <span class="text-[11px]">Rekap Saya</span>
+      </button>
+
+      <button onclick="navigateTo('bantuan')" data-dock="bantuan" class="dock-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-semibold cursor-pointer">
+        <span class="live-dot-pulse absolute top-1.5 right-4 w-2 h-2 rounded-full bg-amber"></span>
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
+        <span class="text-[11px]">Bantuan</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL DETAIL PRODUK (CONVERT-READY SPEC SHEET) ==================== -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
+    <div onclick="closeProductModal()" class="modal-backdrop absolute inset-0 bg-forest/55"></div>
+    <div id="product-modal-content" class="modal-sheet relative z-10 bg-surface w-full sm:max-w-lg rounded-t-[28px] sm:rounded-[28px] overflow-hidden border border-borderline max-h-[90vh] flex flex-col shadow-2xl">
+      <!-- Konten dirender dinamis via JS -->
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] pointer-events-none w-[calc(100%-2rem)] max-w-sm flex flex-col items-center gap-2 no-print"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. STORE_CONFIG: UBAH HARGA, STOK, FOTO (.jpeg), QRIS & REKENING DI SINI
+    //    Catatan: Pastikan nama file gambar di bawah sama persis dengan yang
+    //    ada di dalam folder `cranberry-stuff` (misal .jpeg, .jpg, atau .png).
+    // =========================================================================
+    const STORE_CONFIG = {
+      storeName: 'Cranberry Stuff',
+      whatsappNumber: '6281288467883',
+      whatsappDisplay: '+62 812-8846-7883',
+      qrisImage: 'qris.jpeg',
+      stampTarget: 5,
+
+      // Promo Paket Kolektor Otomatis (Set active: false jika ingin mematikan)
+      bundlePromo: {
+        active: true,
+        minQty: 3,
+        discount: 5000,
+        label: 'Diskon Paket Kolektor (3+ pcs)',
+      },
+
+      // Daftar Metode Pembayaran (Ganti nomor & atas nama sesuai rekeningmu)
+      paymentAccounts: {
+        qris: {
+          group: 'qris',
+          label: 'QRIS Cranberry Stuff',
+          account: 'Scan QRIS Resmi (Semua E-Wallet & Mobile Banking)',
+          holder: 'Cranberry Stuff',
+          note: 'Scan kode QRIS di bawah ini lalu kirim bukti bayar ke WhatsApp admin.',
+        },
+        gopay: {
+          group: 'ewallet',
+          label: 'GoPay',
+          account: '0812-8846-7883',
+          holder: 'Admin Cranberry Stuff',
+          note: 'Transfer sesuai nominal total lalu kirim screenshot bukti bayar via WA.',
+        },
+        ovo: {
+          group: 'ewallet',
+          label: 'OVO',
+          account: '0812-8846-7883',
+          holder: 'Admin Cranberry Stuff',
+          note: 'Transfer sesuai nominal total lalu kirim screenshot bukti bayar via WA.',
+        },
+        dana: {
+          group: 'ewallet',
+          label: 'DANA',
+          account: '0812-8846-7883',
+          holder: 'Admin Cranberry Stuff',
+          note: 'Transfer sesuai nominal total lalu kirim screenshot bukti bayar via WA.',
+        },
+        bca: {
+          group: 'bank',
+          label: 'Transfer Bank BCA',
+          account: '1234-5678-90',
+          holder: 'Admin Cranberry Stuff',
+          note: 'Ganti nomor rekening BCA di STORE_CONFIG sebelum publikasi.',
+        },
+        bni: {
+          group: 'bank',
+          label: 'Transfer Bank BNI',
+          account: '0987-6543-21',
+          holder: 'Admin Cranberry Stuff',
+          note: 'Ganti nomor rekening BNI di STORE_CONFIG sebelum publikasi.',
+        },
+        bri: {
+          group: 'bank',
+          label: 'Transfer Bank BRI',
+          account: '0012-3456-7890-123',
+          holder: 'Admin Cranberry Stuff',
+          note: 'Ganti nomor rekening BRI di STORE_CONFIG sebelum publikasi.',
+        },
+        mandiri: {
+          group: 'bank',
+          label: 'Transfer Bank Mandiri',
+          account: '1350-0012-3456-7',
+          holder: 'Admin Cranberry Stuff',
+          note: 'Ganti nomor rekening Mandiri di STORE_CONFIG sebelum publikasi.',
+        },
+      },
+
+      // 4 Varian Utama Cranberry Stuff (Nama file .jpeg persis seperti di foldermu)
+      products: [
+        {
+          id: 'butter',
+          name: 'Butter Squishy',
+          price: 35000,
+          stock: 12,
+          image: 'butter.jpeg',
+          badge: 'Best Seller',
+          badgeStyle: 'amber',
+          categories: ['bestseller', 'antistress'],
+          rating: '4.9',
+          sold: '120+ terjual',
+          shortDesc: 'Bentuk mentega batangan klasik yang super lembut & slow rising banget.',
+          fullDesc: 'Squishy mentega ikonik dengan tekstur super soft yang bikin rileks saat diremas di sela-sela nugas atau belajar. Kembali mengembang perlahan dengan detail kemasan rapi.',
+          sensoryTags: ['Super Soft', 'Slow Rising', 'Empuk Klasik'],
+          highlights: [
+            'Tekstur super empuk dan kembali mengembang pelan (slow rising).',
+            'Detail tulisan Butter realistis dan gemas banget buat pajangan meja belajar atau kos.',
+            'Harga paling ramah di kantong pelajar & mahasiswa, cocok buat mulai koleksi!',
+          ],
+          softness: 95,
+          slowRising: 92,
+        },
+        {
+          id: 'coconut-oil',
+          name: 'Coconut Oil Squishy',
+          price: 39000,
+          stock: 10,
+          image: 'coconut-oil.jpeg',
+          badge: 'Estetik',
+          badgeStyle: 'sage',
+          categories: ['unik'],
+          rating: '4.9',
+          sold: '85+ terjual',
+          shortDesc: 'Squishy bening kenyal dengan warna pastel segar, dingin & unik saat diremas.',
+          fullDesc: 'Varian bening transparan dengan isian gel kenyal yang terasa sejuk dan membal di tangan. Warna-warnanya cantik banget buat mempermanis rak meja di kamar.',
+          sensoryTags: ['Kenyal Dingin', 'Transparan', 'Estetik'],
+          highlights: [
+            'Sensasi kenyal padat & sejuk, beda dari squishy busa biasa.',
+            'Tampilan bening pastel menggemaskan untuk difoto atau dikoleksi.',
+            'Tidak mudah sobek dan tetap rapi setelah diremas berkali-kali.',
+          ],
+          softness: 84,
+          slowRising: 76,
+        },
+        {
+          id: 'crunch-mango',
+          name: 'Crunchy Mango Slangi',
+          price: 40000,
+          stock: 8,
+          image: 'crunch-mango.jpeg',
+          badge: 'Berubah Warna!',
+          badgeStyle: 'cranberry',
+          categories: ['bestseller', 'unik'],
+          rating: '5.0',
+          sold: '150+ terjual',
+          shortDesc: 'Unik! Berubah warna dari hijau ke kuning saat dimainkan + tekstur crunchy.',
+          fullDesc: 'Varian paling viral! Dilengkapi fitur Colour Changing yang otomatis berubah dari hijau segar ke kuning cerah mengikuti hangat tanganmu, plus sensasi crunchy lembut dan kemasan box mika cantik.',
+          sensoryTags: ['Hijau → Kuning', 'Crunchy', 'Box Mika'],
+          highlights: [
+            'Fitur Colour Changing asli, otomatis berubah warna saat digenggam!',
+            'Sudah termasuk kemasan box mika eksklusif, langsung siap jadi kado.',
+            'Sensasi remasan crunchy-soft yang super memuaskan.',
+          ],
+          softness: 88,
+          slowRising: 80,
+        },
+        {
+          id: 'needoh',
+          name: 'NeeDoh Nice Cube',
+          price: 39000,
+          stock: 10,
+          image: 'needoh.jpeg',
+          badge: 'Anti-Stres',
+          badgeStyle: 'forest',
+          categories: ['bestseller', 'antistress'],
+          rating: '4.9',
+          sold: '110+ terjual',
+          shortDesc: 'Kubus gel padat kenyal yang balik presisi ke bentuk kotak setelah diremas.',
+          fullDesc: 'Favorit para pecinta fidget! Teksturnya padat, kenyal mantap saat ditekan kuat, lalu perlahan kembali ke bentuk kubus rapi. Pas banget buat bantu fokus saat kelas online atau ngerjain skripsi.',
+          sensoryTags: ['Padat Kenyal', 'Fidget Kubus', 'No Scent'],
+          highlights: [
+            'Sensasi tekan mantap & membal, paling ampuh buat redakan stres deadline.',
+            'Tanpa aroma menyengat (No Scent), nyaman dibawa ke kelas atau perpustakaan.',
+            'Bentuk kubus transparan keren dengan warna pop yang estetik.',
+          ],
+          softness: 80,
+          slowRising: 88,
+        },
+      ],
+
+      faqs: [
+        {
+          q: 'Apakah semua foto squishy di katalog adalah foto asli?',
+          a: 'Ya, 100% foto asli dari stok Cranberry Stuff! Setiap squishy juga kami cek ulang kondisinya sebelum dikemas supaya sampai dengan rapi dan aman.',
+        },
+        {
+          q: 'Bagaimana cara dapat potongan Rp 5.000 Paket Kolektor?',
+          a: 'Cukup masukkan minimal 3 pcs squishy (boleh campur varian apa saja, atau ajak patungan teman sekelas/sekos) ke keranjang. Potongan Rp 5.000 langsung terpotong otomatis di total pesanan!',
+        },
+        {
+          q: 'Bagaimana cara patungan beli bareng teman sekelas atau anak kos?',
+          a: 'Masukkan semua pesanan kamu dan temanmu ke keranjang. Di halaman Pesan, ada fitur Hitung Patungan yang otomatis membagi total harga per orang dan bisa langsung disalin ke grup WhatsApp!',
+        },
+        {
+          q: 'Bagaimana cara kerja Stempel Kolektor di halaman Rekap Saya?',
+          a: 'Setiap kali kamu membuat pesanan lewat website, stempel di Cranberry Collector Pass otomatis terisi 1 poin dan varian yang kamu beli akan bercap OWNED ✓. Kumpulkan sampai 5 stempel lalu chat admin untuk klaim bonus kolektor!',
+        },
+        {
+          q: 'Apakah bisa bayar pakai QRIS atau transfer dari rekening orang tua?',
+          a: 'Bisa banget! Kamu tinggal pilih metode QRIS, GoPay, OVO, DANA, atau Transfer Bank di halaman Pesan, lalu kirim bukti pembayarannya ke WhatsApp admin saat konfirmasi pesanan.',
+        },
+      ],
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE KEYS
+    // =========================================================================
+    const STORAGE_KEYS = {
+      cart: 'cranberry_cart_v2',
+      orders: 'cranberry_orders_v2',
+      customer: 'cranberry_customer_v2',
+      wishlist: 'cranberry_wishlist_v1',
+    };
+
+    const state = {
+      currentPage: 'katalog',
+      filter: 'all',
+      sortBy: 'default',
+      activeMood: null,
+      cart: {},
+      wishlist: [],
+      orders: [],
+      selectedReceiptId: null,
+      pendingDeleteOrderId: null,
+      paymentGroup: 'qris',
+      paymentSub: 'qris',
+      splitPeople: 2,
+      customer: {
+        name: '',
+        whatsapp: '',
+        address: '',
+        giftNote: '',
+        isGift: false,
+      },
+      openFaqIndex: 0,
+    };
+
+    let shouldAnimateCatalog = true;
+
+    // =========================================================================
+    // 3. UTILITIES (FORMATTER, STORAGE, CLIPBOARD, HAPTIC, CONFETTI, TOAST)
+    // =========================================================================
+    function formatRp(num) {
+      return 'Rp ' + Math.max(0, Math.round(Number(num || 0))).toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function triggerHaptic(ms = 10) {
+      try {
+        if (navigator && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(ms);
+        }
+      } catch (_) {}
+    }
+
+    function triggerAnimClass(elOrId, className) {
+      const el = typeof elOrId === 'string' ? document.getElementById(elOrId) : elOrId;
+      if (!el) return;
+      el.classList.remove(className);
+      void el.offsetWidth;
+      el.classList.add(className);
+    }
+
+    function loadPersistedData() {
+      try {
+        const validIds = new Set(STORE_CONFIG.products.map((p) => p.id));
+
+        const savedCart = JSON.parse(localStorage.getItem(STORAGE_KEYS.cart) || '{}');
+        if (savedCart && typeof savedCart === 'object') {
+          Object.keys(savedCart).forEach((id) => {
+            const qty = parseInt(savedCart[id], 10);
+            if (validIds.has(id) && qty > 0) {
+              state.cart[id] = qty;
+            }
+          });
+        }
+
+        const savedWishlist = JSON.parse(localStorage.getItem(STORAGE_KEYS.wishlist) || '[]');
+        if (Array.isArray(savedWishlist)) {
+          state.wishlist = savedWishlist.filter((id) => validIds.has(id));
+        }
+
+        const savedOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || '[]');
+        if (Array.isArray(savedOrders)) {
+          state.orders = savedOrders;
+          if (state.orders.length > 0) {
+            state.selectedReceiptId = state.orders[0].id;
+          }
+        }
+
+        const savedCustomer = JSON.parse(localStorage.getItem(STORAGE_KEYS.customer) || 'null');
+        if (savedCustomer && typeof savedCustomer === 'object') {
+          state.customer = { ...state.customer, ...savedCustomer };
+        }
+      } catch (err) {
+        console.warn('Gagal memuat data lokal:', err);
+      }
+    }
+
+    function savePersistedData() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(state.cart));
+        localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(state.wishlist));
+        localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(state.orders));
+        localStorage.setItem(STORAGE_KEYS.customer, JSON.stringify(state.customer));
+      } catch (err) {
+        console.warn('Gagal menyimpan data lokal:', err);
+      }
+    }
+
+    function showToast(message, isError = false) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-2xl text-xs font-bold shadow-lg border flex items-center gap-2 transition-all duration-300 ${
+        isError
+          ? 'bg-cranberry text-white border-cranberryHover anim-shake'
+          : 'bg-forest text-white border-forestLight floating-bar-in'
+      }`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full shrink-0 ${isError ? 'bg-white' : 'bg-amber'}"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.innerHTML = '';
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 260);
+      }, 2600);
+    }
+
+    // Clipboard helper using document.execCommand('copy') for reliable iFrame support
+    function copyText(text, successMsg = 'Berhasil disalin!') {
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.top = '-9999px';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        tempArea.setSelectionRange(0, tempArea.value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        if (ok) {
+          triggerHaptic(10);
+          showToast(successMsg);
+          return;
+        }
+      } catch (_) {}
+
+      showToast('Gagal menyalin otomatis, silakan salin manual.', true);
+    }
+
+    function fireConfettiBurst() {
+      const colors = ['#B8334A', '#F5B82E', '#5C8D6B', '#132A23'];
+      const originX = window.innerWidth / 2;
+      const originY = window.innerHeight * 0.42;
+
+      for (let i = 0; i < 24; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'confetti-dot';
+        const size = 7 + Math.random() * 6;
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.35;
+        const dist = 70 + Math.random() * 140;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.borderRadius = i % 2 === 0 ? '999px' : '3px';
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.left = `${originX}px`;
+        dot.style.top = `${originY}px`;
+        dot.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        dot.style.setProperty('--ty', `${Math.sin(angle) * dist - 40}px`);
+        dot.style.setProperty('--rot', `${(Math.random() - 0.5) * 320}deg`);
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 1000);
+      }
+    }
+
+    // Fallback SVG illustration if local .jpeg is not loaded yet in Preview
+    function getFallbackIllustration(product, compact = false) {
+      const sizeClass = compact ? 'w-7 h-7' : 'w-28 h-28';
+      const labelHtml = compact
+        ? ''
+        : `<span class="mt-2 text-[11px] font-bold text-forest/70 bg-surface/90 px-3 py-1 rounded-full border border-borderline">${escapeHtml(product.image)}</span>`;
+
+      let svgBody = '';
+      if (product.id === 'butter') {
+        svgBody = `
+          <svg class="${sizeClass}" viewBox="0 0 120 120" fill="none">
+            <rect x="14" y="34" width="92" height="54" rx="16" fill="#F5B82E" stroke="#132A23" stroke-width="4"/>
+            <rect x="24" y="44" width="72" height="34" rx="10" fill="#FEF5DC"/>
+            <text x="60" y="66" text-anchor="middle" fill="#132A23" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14">BUTTER</text>
+          </svg>
+        `;
+      } else if (product.id === 'coconut-oil') {
+        svgBody = `
+          <svg class="${sizeClass}" viewBox="0 0 120 120" fill="none">
+            <circle cx="46" cy="64" r="24" fill="#5C8D6B" fill-opacity="0.35" stroke="#132A23" stroke-width="3.5"/>
+            <circle cx="74" cy="56" r="26" fill="#F5B82E" fill-opacity="0.45" stroke="#132A23" stroke-width="3.5"/>
+            <circle cx="62" cy="74" r="20" fill="#B8334A" fill-opacity="0.32" stroke="#132A23" stroke-width="3.5"/>
+            <circle cx="68" cy="48" r="5" fill="#FFFFFF"/>
+          </svg>
+        `;
+      } else if (product.id === 'crunch-mango') {
+        svgBody = `
+          <svg class="${sizeClass}" viewBox="0 0 120 120" fill="none">
+            <path d="M64 26C86 26 98 46 92 70C87 90 66 98 46 94C30 90 24 74 30 56C36 38 46 26 64 26Z" fill="#F5B82E" stroke="#132A23" stroke-width="4"/>
+            <path d="M62 26C62 18 70 14 78 16C74 23 68 27 62 26Z" fill="#5C8D6B" stroke="#132A23" stroke-width="3"/>
+            <circle cx="54" cy="60" r="3.5" fill="#132A23"/>
+            <circle cx="70" cy="60" r="3.5" fill="#132A23"/>
+            <path d="M58 68C60 71 64 71 66 68" stroke="#132A23" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        `;
+      } else {
+        svgBody = `
+          <svg class="${sizeClass}" viewBox="0 0 120 120" fill="none">
+            <rect x="26" y="26" width="68" height="68" rx="18" fill="#5C8D6B" stroke="#132A23" stroke-width="4"/>
+            <rect x="38" y="38" width="44" height="44" rx="12" fill="#E7F1EA"/>
+            <text x="60" y="65" text-anchor="middle" fill="#132A23" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13">CUBE</text>
+          </svg>
+        `;
+      }
+
+      return `<div class="flex flex-col items-center justify-center p-3 text-center">${svgBody}${labelHtml}</div>`;
+    }
+
+    function getBadgeClasses(style) {
+      if (style === 'cranberry') return 'bg-cranberry text-white';
+      if (style === 'sage') return 'bg-sage text-white';
+      if (style === 'amber') return 'bg-amber text-forest';
+      return 'bg-forest text-amber';
+    }
+
+    // =========================================================================
+    // 4. CART & WISHLIST CALCULATIONS AND ACTIONS
+    // =========================================================================
+    function getCartSummary() {
+      const items = [];
+      let totalQty = 0;
+      let subtotal = 0;
+
+      STORE_CONFIG.products.forEach((product) => {
+        const qty = state.cart[product.id] || 0;
+        if (qty > 0) {
+          const lineTotal = product.price * qty;
+          items.push({ ...product, qty, lineTotal });
+          totalQty += qty;
+          subtotal += lineTotal;
+        }
+      });
+
+      const promo = STORE_CONFIG.bundlePromo;
+      const bundleApplied = Boolean(promo.active && totalQty >= promo.minQty);
+      const discount = bundleApplied ? promo.discount : 0;
+      const qtyToBundle = promo.active ? Math.max(0, promo.minQty - totalQty) : 0;
+      const grandTotal = Math.max(0, subtotal - discount);
+
+      return { items, totalQty, subtotal, bundleApplied, discount, qtyToBundle, grandTotal };
+    }
+
+    function toggleWishlist(productId, event) {
+      if (event) event.stopPropagation();
+      const product = STORE_CONFIG.products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const idx = state.wishlist.indexOf(productId);
+      if (idx >= 0) {
+        state.wishlist.splice(idx, 1);
+        showToast(`${product.name} dihapus dari favorit`);
+      } else {
+        state.wishlist.push(productId);
+        triggerAnimClass('header-wishlist-btn', 'anim-jiggle');
+        showToast(`${product.name} disimpan ke daftar incaran!`);
+      }
+
+      triggerHaptic(10);
+      savePersistedData();
+      shouldAnimateCatalog = false;
+      syncAllUI();
+    }
+
+    function openWishlistFilter() {
+      navigateTo('katalog');
+      setCatalogFilter('wishlist');
+      scrollToCatalogGrid();
+    }
+
+    function updateCart(productId, delta) {
+      const product = STORE_CONFIG.products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const currentQty = state.cart[productId] || 0;
+      const nextQty = currentQty + delta;
+
+      if (nextQty > product.stock) {
+        triggerHaptic(22);
+        triggerAnimClass(`product-card-${productId}`, 'anim-shake');
+        showToast(`Stok ${product.name} tersisa ${product.stock} pcs`, true);
+        return;
+      }
+
+      if (nextQty <= 0) {
+        delete state.cart[productId];
+      } else {
+        state.cart[productId] = nextQty;
+      }
+
+      savePersistedData();
+      shouldAnimateCatalog = false;
+      syncAllUI();
+
+      if (delta > 0) {
+        triggerHaptic(12);
+        triggerAnimClass('header-cart-btn', 'anim-jiggle');
+        const summary = getCartSummary();
+        if (summary.bundleApplied && summary.totalQty === STORE_CONFIG.bundlePromo.minQty) {
+          showToast(`Yeay! Paket Kolektor aktif, hemat ${formatRp(STORE_CONFIG.bundlePromo.discount)}!`);
+        } else {
+          showToast(`${product.name} masuk keranjang`);
+        }
+      } else {
+        triggerHaptic(8);
+      }
+    }
+
+    function addCompleteSet() {
+      let addedCount = 0;
+      STORE_CONFIG.products.forEach((p) => {
+        if (p.stock > 0 && !(state.cart[p.id] > 0)) {
+          state.cart[p.id] = 1;
+          addedCount++;
+        }
+      });
+      savePersistedData();
+      shouldAnimateCatalog = false;
+      syncAllUI();
+      triggerHaptic(16);
+      triggerAnimClass('header-cart-btn', 'anim-jiggle');
+      if (addedCount > 0) {
+        showToast('4 varian lengkap masuk keranjang + Diskon Rp 5.000 aktif!');
+      } else {
+        showToast('Semua 4 varian sudah ada di keranjangmu!');
+      }
+      navigateTo('pesan');
+    }
+
+    function buyNowProduct(productId) {
+      if (!(state.cart[productId] > 0)) {
+        updateCart(productId, 1);
+      }
+      closeProductModal();
+      navigateTo('pesan');
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION, FILTERING, SORTING & MOOD MATCHER
+    // =========================================================================
+    function navigateTo(pageName) {
+      const validPages = ['katalog', 'pesan', 'rekap', 'bantuan'];
+      if (!validPages.includes(pageName)) return;
+
+      state.currentPage = pageName;
+      state.pendingDeleteOrderId = null;
+
+      validPages.forEach((p) => {
+        const el = document.getElementById(`page-${p}`);
+        if (el) el.classList.toggle('active', p === pageName);
+      });
+
+      updateNavActiveStyles();
+      updateFloatingCartBar();
+
+      if (pageName === 'katalog') renderCatalog();
+      if (pageName === 'pesan') renderCheckout();
+      if (pageName === 'rekap') renderRekap();
+      if (pageName === 'bantuan') renderFaq();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToCatalogGrid() {
+      const grid = document.getElementById('product-grid');
+      if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateNavActiveStyles() {
+      document.querySelectorAll('.nav-pill').forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === state.currentPage;
+        btn.className = `nav-pill px-4 py-1.5 rounded-full text-sm font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+          active
+            ? 'bg-forest text-white shadow-xs'
+            : 'text-forest/75 hover:text-forest hover:bg-canvas'
+        }`;
+      });
+
+      document.querySelectorAll('.dock-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-dock') === state.currentPage;
+        btn.className = `dock-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-xs font-semibold cursor-pointer ${
+          active
+            ? 'bg-forest text-white shadow-xs'
+            : 'text-forest/70 hover:text-forest hover:bg-canvas'
+        }`;
+      });
+    }
+
+    function setCatalogFilter(filterKey) {
+      state.filter = filterKey;
+      state.activeMood = null;
+      shouldAnimateCatalog = true;
+      renderCatalog();
+    }
+
+    function handleSortChange(sortValue) {
+      state.sortBy = sortValue;
+      shouldAnimateCatalog = true;
+      renderCatalog();
+    }
+
+    function spotlightMood(moodKey) {
+      const moodMap = {
+        stress: {
+          ids: ['butter', 'needoh'],
+          msg: 'Paling cocok buat begadang tugas & skripsi: Butter Squishy & NeeDoh Nice Cube!',
+        },
+        aesthetic: {
+          ids: ['crunch-mango', 'coconut-oil'],
+          msg: 'Paling estetik buat meja kos & konten: Crunchy Mango (Berubah Warna) & Coconut Oil!',
+        },
+        gift: {
+          ids: ['crunch-mango', 'butter'],
+          msg: 'Paling sering dipilih buat kado bestie: Crunchy Mango (ada box mika) & Butter!',
+        },
+      };
+
+      const picked = moodMap[moodKey];
+      if (!picked) return;
+
+      state.activeMood = moodKey;
+      state.filter = 'all';
+      shouldAnimateCatalog = false;
+      renderCatalog();
+
+      document.querySelectorAll('.mood-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-mood') === moodKey;
+        btn.className = `mood-btn spring-btn border text-xs font-bold px-3.5 py-2 rounded-full cursor-pointer ${
+          active
+            ? 'bg-cranberry text-white border-cranberry'
+            : 'bg-canvas hover:bg-cranberrySoft border-borderline text-forest'
+        }`;
+      });
+
+      const grid = document.getElementById('product-grid');
+      if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      picked.ids.forEach((id) => {
+        const card = document.getElementById(`product-card-${id}`);
+        if (card) triggerAnimClass(card, 'card-spotlight');
+      });
+
+      triggerHaptic(12);
+      showToast(picked.msg);
+    }
+
+    // =========================================================================
+    // 6. RENDER PAGE 1: KATALOG (OVERLAPPING CARDS + WISHLIST + BUNDLE + SET)
+    // =========================================================================
+    function renderCatalog() {
+      // Update Wishlist chip label
+      const wishChip = document.getElementById('filter-chip-wishlist');
+      if (wishChip) wishChip.textContent = `♥ Favoritku (${state.wishlist.length})`;
+
+      // Update filter chips
+      document.querySelectorAll('.filter-chip').forEach((chip) => {
+        const key = chip.getAttribute('data-filter');
+        const active = key === state.filter;
+        const isWish = key === 'wishlist';
+        chip.className = `filter-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
+          active
+            ? isWish
+              ? 'bg-cranberry text-white border-cranberry'
+              : 'bg-forest text-white border-forest'
+            : isWish
+            ? 'bg-cranberrySoft text-cranberry border-cranberry/25 hover:bg-cranberry hover:text-white'
+            : 'bg-canvas text-forest/75 border-borderline hover:bg-sageSoft hover:text-forest'
+        }`;
+      });
+
+      // Reset mood buttons if not active
+      if (!state.activeMood) {
+        document.querySelectorAll('.mood-btn').forEach((btn) => {
+          btn.className = 'mood-btn spring-btn bg-canvas hover:bg-cranberrySoft border border-borderline text-forest text-xs font-bold px-3.5 py-2 rounded-full cursor-pointer';
+        });
+      }
+
+      // Render Bundle Progress Bar
+      const summary = getCartSummary();
+      const bundleBarEl = document.getElementById('catalog-bundle-bar');
+      if (bundleBarEl) {
+        if (STORE_CONFIG.bundlePromo.active && summary.totalQty > 0) {
+          const pct = Math.min(100, Math.round((summary.totalQty / STORE_CONFIG.bundlePromo.minQty) * 100));
+          bundleBarEl.innerHTML = `
+            <div class="rounded-[24px] p-4 sm:px-5 border ${
+              summary.bundleApplied
+                ? 'bg-amberSoft border-amber text-forest'
+                : 'bg-cranberrySoft border-cranberry/30 text-forest'
+            } flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex-1">
+                <p class="text-xs sm:text-sm font-extrabold">
+                  ${
+                    summary.bundleApplied
+                      ? `Yeay! Potongan Paket Kolektor ${formatRp(STORE_CONFIG.bundlePromo.discount)} sudah aktif di keranjangmu!`
+                      : `Tambah ${summary.qtyToBundle} squishy lagi (boleh patungan teman) untuk hemat ${formatRp(STORE_CONFIG.bundlePromo.discount)}!`
+                  }
+                </p>
+                <div class="w-full h-2 rounded-full bg-surface overflow-hidden mt-2 border border-forest/10">
+                  <div class="h-full rounded-full transition-all duration-300 ${summary.bundleApplied ? 'bg-forest' : 'bg-cranberry'}" style="width: ${pct}%"></div>
+                </div>
+              </div>
+              <button onclick="navigateTo('pesan')" class="spring-btn shrink-0 bg-forest text-amber text-xs font-extrabold px-4 py-2 rounded-full cursor-pointer">
+                Cek Keranjang (${summary.totalQty}) →
+              </button>
+            </div>
+          `;
+        } else {
+          bundleBarEl.innerHTML = '';
+        }
+      }
+
+      // Filter & Sort Products
+      let list = [...STORE_CONFIG.products];
+      if (state.filter === 'wishlist') {
+        list = list.filter((p) => state.wishlist.includes(p.id));
+      } else if (state.filter !== 'all') {
+        list = list.filter((p) => p.categories.includes(state.filter));
+      }
+
+      if (state.sortBy === 'price-asc') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'price-desc') {
+        list.sort((a, b) => b.price - a.price);
+      } else if (state.sortBy === 'popular') {
+        list.sort((a, b) => parseInt(b.sold, 10) - parseInt(a.sold, 10));
+      }
+
+      const grid = document.getElementById('product-grid');
+      if (!grid) return;
+
+      if (list.length === 0 && state.filter === 'wishlist') {
+        grid.innerHTML = `
+          <div class="sm:col-span-2 bg-surface border border-borderline rounded-[28px] p-8 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-cranberrySoft text-cranberry mx-auto flex items-center justify-center mb-3">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-base text-forest">Belum Ada Squishy di Daftar Favoritmu</h3>
+            <p class="text-xs text-forest/70 mt-1 max-w-sm mx-auto">Ketuk ikon hati (♥) di pojok foto squishy untuk menyimpan incaranmu sambil menunggu uang saku atau kiriman bulanan!</p>
+            <button onclick="setCatalogFilter('all')" class="spring-btn mt-4 bg-forest text-amber text-xs font-extrabold px-5 py-2.5 rounded-full cursor-pointer">
+              Lihat Semua Varian
+            </button>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = list
+          .map((product, idx) => {
+            const qty = state.cart[product.id] || 0;
+            const isFav = state.wishlist.includes(product.id);
+            const outOfStock = product.stock <= 0;
+            const animClass = shouldAnimateCatalog ? 'card-stagger' : '';
+            const animDelay = shouldAnimateCatalog ? `style="animation-delay: ${idx * 65}ms"` : '';
+
+            return `
+              <article id="product-card-${product.id}" ${animDelay} class="${animClass} group bg-surface rounded-[28px] border border-borderline overflow-hidden flex flex-col shadow-xs hover:shadow-md transition-shadow">
+                <!-- Image Area -->
+                <div onclick="openProductModal('${product.id}')" class="relative h-60 sm:h-64 bg-canvas overflow-hidden cursor-pointer">
+                  <img
+                    src="${product.image}"
+                    alt="${escapeHtml(product.name)}"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="hidden w-full h-full items-center justify-center bg-canvas">
+                    ${getFallbackIllustration(product, false)}
+                  </div>
+
+                  <!-- Top Badges & Wishlist Heart -->
+                  <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                    <span class="${getBadgeClasses(product.badgeStyle)} text-[11px] font-extrabold px-3 py-1 rounded-full shadow-xs pointer-events-none">
+                      ${escapeHtml(product.badge)}
+                    </span>
+
+                    <div class="flex items-center gap-1.5">
+                      <span class="bg-surface/95 text-forest text-[11px] font-bold px-2.5 py-1 rounded-full border border-borderline pointer-events-none">
+                        ★ ${product.rating} • ${product.sold}
+                      </span>
+                      <button
+                        type="button"
+                        onclick="toggleWishlist('${product.id}', event)"
+                        aria-label="Simpan ke favorit"
+                        class="spring-btn w-8 h-8 rounded-full border flex items-center justify-center shadow-xs cursor-pointer ${
+                          isFav
+                            ? 'bg-cranberry text-white border-cranberry'
+                            : 'bg-surface/95 text-forest/65 border-borderline hover:text-cranberry'
+                        }"
+                      >
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Overlapping Paper-White Content Sheet -->
+                <div class="relative z-10 -mt-6 bg-surface rounded-t-[26px] p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-start justify-between gap-2">
+                      <h3 onclick="openProductModal('${product.id}')" class="font-display font-extrabold text-lg text-forest leading-snug cursor-pointer hover:text-cranberry transition-colors">
+                        ${escapeHtml(product.name)}
+                      </h3>
+                      <span class="shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                        outOfStock ? 'bg-cranberrySoft text-cranberry' : 'bg-sageSoft text-forest'
+                      }">
+                        ${outOfStock ? 'Habis' : `Stok ${product.stock}`}
+                      </span>
+                    </div>
+
+                    <p class="text-xs text-forest/70 mt-1.5 leading-relaxed">
+                      ${escapeHtml(product.shortDesc)}
+                    </p>
+
+                    <!-- Sensory Pill Tags -->
+                    <div class="flex flex-wrap gap-1.5 mt-3">
+                      ${product.sensoryTags
+                        .map(
+                          (tag) => `
+                            <span class="text-[11px] font-semibold bg-canvas text-caramel border border-borderline px-2.5 py-1 rounded-full">
+                              ${escapeHtml(tag)}
+                            </span>
+                          `
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+
+                  <!-- Symmetrical Bottom Price & Action Bar -->
+                  <div class="mt-5 pt-4 border-t border-borderline flex items-center justify-between gap-2">
+                    <div>
+                      <p class="text-[10px] font-bold uppercase tracking-wider text-caramel">Harga Satuan</p>
+                      <p class="font-display font-extrabold text-lg text-forest leading-tight">${formatRp(product.price)}</p>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <button onclick="openProductModal('${product.id}')" class="spring-btn bg-canvas hover:bg-caramelSoft border border-borderline text-forest text-xs font-bold px-3.5 py-2.5 rounded-xl cursor-pointer">
+                        Detail
+                      </button>
+
+                      ${
+                        outOfStock
+                          ? `<span class="bg-canvas text-forest/40 text-xs font-bold px-4 py-2.5 rounded-xl">Habis</span>`
+                          : qty > 0
+                          ? `
+                            <div class="flex items-center bg-forest text-white rounded-xl p-1 gap-1.5">
+                              <button onclick="updateCart('${product.id}', -1)" class="spring-btn w-7 h-7 rounded-lg bg-forestLight hover:bg-white/20 text-white font-bold flex items-center justify-center cursor-pointer">−</button>
+                              <span class="min-w-[20px] text-center text-xs font-extrabold text-amber">${qty}</span>
+                              <button onclick="updateCart('${product.id}', 1)" class="spring-btn w-7 h-7 rounded-lg bg-amber text-forest font-extrabold flex items-center justify-center cursor-pointer">+</button>
+                            </div>
+                          `
+                          : `
+                            <button onclick="updateCart('${product.id}', 1)" class="spring-btn bg-cranberry hover:bg-cranberryHover text-white text-xs font-extrabold px-4 py-2.5 rounded-xl cursor-pointer">
+                              + Tambah
+                            </button>
+                          `
+                      }
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      // Complete Collector Set Banner
+      const setBanner = document.getElementById('complete-set-banner');
+      if (setBanner) {
+        const normalTotal = STORE_CONFIG.products.reduce((acc, p) => acc + p.price, 0);
+        const setPrice = STORE_CONFIG.bundlePromo.active
+          ? normalTotal - STORE_CONFIG.bundlePromo.discount
+          : normalTotal;
+        const perPersonFour = Math.ceil(setPrice / 4);
+
+        setBanner.innerHTML = `
+          <div class="bg-forest text-white rounded-[28px] p-5 sm:p-6 border border-forestLight flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block bg-cranberry text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full mb-2">
+                Paket Hemat Pelajar • 4/4 Varian Lengkap
+              </span>
+              <h3 class="font-display font-extrabold text-lg sm:text-xl leading-snug">
+                Patungan Berempat atau Koleksi Sendiri? Angkut 1 Set Sekali Klik!
+              </h3>
+              <p class="text-xs text-white/80 mt-1.5 leading-relaxed">
+                Dapat Butter + Coconut Oil + Crunchy Mango + NeeDoh Nice Cube sekaligus.
+                ${
+                  STORE_CONFIG.bundlePromo.active
+                    ? `Total <span class="line-through text-white/50">${formatRp(normalTotal)}</span> jadi <strong class="text-amber">${formatRp(setPrice)}</strong> (kalau patungan 4 orang cuma ~${formatRp(perPersonFour)}/orang!).`
+                    : `Total ${formatRp(setPrice)}.`
+                }
+              </p>
+            </div>
+            <button onclick="addCompleteSet()" class="spring-btn shrink-0 bg-amber hover:bg-amber/90 text-forest font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-2xl cursor-pointer">
+              Angkut 1 Set (${formatRp(setPrice)}) →
+            </button>
+          </div>
+        `;
+      }
+
+      shouldAnimateCatalog = false;
+    }
+
+    // =========================================================================
+    // 7. MODAL DETAIL PRODUK (CONVERT-READY SPEC SHEET)
+    // =========================================================================
+    function openProductModal(productId) {
+      const product = STORE_CONFIG.products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const qty = state.cart[product.id] || 0;
+      const isFav = state.wishlist.includes(product.id);
+      const modal = document.getElementById('product-modal');
+      const content = document.getElementById('product-modal-content');
+      if (!modal || !content) return;
+
+      content.innerHTML = `
+        <div class="relative h-56 sm:h-64 bg-canvas shrink-0">
+          <img
+            src="${product.image}"
+            alt="${escapeHtml(product.name)}"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="hidden w-full h-full items-center justify-center bg-canvas">
+            ${getFallbackIllustration(product, false)}
+          </div>
+
+          <div class="absolute top-3.5 right-3.5 flex items-center gap-2">
+            <button
+              onclick="toggleWishlist('${product.id}', event); openProductModal('${product.id}')"
+              aria-label="Favorit"
+              class="spring-btn w-9 h-9 rounded-full border font-bold flex items-center justify-center shadow-sm cursor-pointer ${
+                isFav ? 'bg-cranberry text-white border-cranberry' : 'bg-surface text-forest border-borderline'
+              }"
+            >
+              ♥
+            </button>
+            <button onclick="closeProductModal()" aria-label="Tutup" class="spring-btn w-9 h-9 rounded-full bg-surface text-forest border border-borderline font-bold flex items-center justify-center shadow-sm cursor-pointer">
+              ✕
+            </button>
+          </div>
+
+          <span class="absolute top-3.5 left-3.5 ${getBadgeClasses(product.badgeStyle)} text-[11px] font-extrabold px-3 py-1 rounded-full">
+            ${escapeHtml(product.badge)}
+          </span>
+        </div>
+
+        <div class="relative -mt-5 bg-surface rounded-t-[26px] p-5 sm:p-6 overflow-y-auto space-y-4">
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="font-display font-extrabold text-xl text-forest leading-tight">${escapeHtml(product.name)}</h2>
+                <p class="text-xs font-semibold text-caramel mt-0.5">★ ${product.rating} • ${product.sold} • Stok tersisa ${product.stock} pcs</p>
+              </div>
+              <p class="font-display font-extrabold text-xl text-cranberry shrink-0">${formatRp(product.price)}</p>
+            </div>
+            <p class="text-xs sm:text-sm text-forest/75 mt-2.5 leading-relaxed">${escapeHtml(product.fullDesc)}</p>
+          </div>
+
+          <!-- Sensory Spec Bars -->
+          <div class="bg-canvas border border-borderline rounded-2xl p-4 space-y-2.5">
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-caramel">Karakter Tekstur</p>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-forest mb-1">
+                <span>Tingkat Kelembutan</span>
+                <span>${product.softness}%</span>
+              </div>
+              <div class="w-full h-2 bg-surface rounded-full overflow-hidden border border-borderline">
+                <div class="h-full bg-cranberry rounded-full" style="width: ${product.softness}%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold text-forest mb-1">
+                <span>Sensasi Slow-Rising / Kenyal</span>
+                <span>${product.slowRising}%</span>
+              </div>
+              <div class="w-full h-2 bg-surface rounded-full overflow-hidden border border-borderline">
+                <div class="h-full bg-sage rounded-full" style="width: ${product.slowRising}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kenapa Banyak yang Suka -->
+          <div class="bg-sageSoft/75 border border-sage/25 rounded-2xl p-4">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-forest mb-2">Kenapa Banyak yang Suka?</p>
+            <ul class="space-y-1.5">
+              ${product.highlights
+                .map(
+                  (h) => `
+                    <li class="text-xs text-forest/85 flex items-start gap-2">
+                      <span class="text-sage font-extrabold mt-0.5">✓</span>
+                      <span>${escapeHtml(h)}</span>
+                    </li>
+                  `
+                )
+                .join('')}
+            </ul>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button onclick="updateCart('${product.id}', 1); openProductModal('${product.id}')" class="spring-btn bg-canvas hover:bg-cranberrySoft border border-borderline text-forest text-xs sm:text-sm font-extrabold py-3 px-4 rounded-2xl cursor-pointer">
+              ${qty > 0 ? `+ Tambah (${qty} di Keranjang)` : '+ Masuk Keranjang'}
+            </button>
+            <button onclick="buyNowProduct('${product.id}')" class="spring-btn bg-cranberry hover:bg-cranberryHover text-white text-xs sm:text-sm font-extrabold py-3 px-4 rounded-2xl cursor-pointer">
+              Pesan Langsung →
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      triggerHaptic(10);
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // 8. RENDER PAGE 2: PESAN (CHECKOUT + PATUNGAN HELPER + CROSS-SELL)
+    // =========================================================================
+    function renderCheckout() {
+      const container = document.getElementById('checkout-container');
+      if (!container) return;
+
+      const summary = getCartSummary();
+
+      if (summary.items.length === 0) {
+        container.innerHTML = `
+          <div class="bg-surface border border-borderline rounded-[28px] p-8 sm:p-12 text-center max-w-xl mx-auto">
+            <div class="w-16 h-16 rounded-3xl bg-cranberrySoft text-cranberry mx-auto flex items-center justify-center mb-4">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <path d="M3 6h18" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+            </div>
+            <h2 class="font-display font-extrabold text-xl text-forest">Keranjang Belanjamu Masih Kosong</h2>
+            <p class="text-xs sm:text-sm text-forest/70 mt-2 max-w-sm mx-auto leading-relaxed">
+              Yuk intip dulu 4 varian squishy andalan Cranberry Stuff! Ambil 3 pcs (boleh patungan bareng teman) langsung hemat <strong>Rp 5.000</strong>.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mt-6">
+              <button onclick="navigateTo('katalog')" class="spring-btn bg-forest text-amber text-xs sm:text-sm font-extrabold px-5 py-3 rounded-full cursor-pointer">
+                Pilih Varian di Katalog
+              </button>
+              <button onclick="addCompleteSet()" class="spring-btn bg-cranberry text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-full cursor-pointer">
+                Angkut 1 Set Lengkap
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const activeAccount = STORE_CONFIG.paymentAccounts[state.paymentSub] || STORE_CONFIG.paymentAccounts.qris;
+      const missingProducts = STORE_CONFIG.products.filter(
+        (p) => !(state.cart[p.id] > 0) && p.stock > 0
+      );
+      const splitPerPerson = Math.ceil(summary.grandTotal / state.splitPeople);
+
+      container.innerHTML = `
+        <!-- 3-Step Indicator -->
+        <div class="bg-forest text-white rounded-[24px] px-5 py-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber">Checkout Kilat • Tanpa Login</p>
+            <h1 class="font-display font-extrabold text-lg sm:text-xl">Lengkapi Data &amp; Kirim Pesananmu</h1>
+          </div>
+          <div class="flex items-center gap-1.5 sm:gap-2 text-[11px] font-bold">
+            <span class="bg-cranberry text-white px-2.5 py-1 rounded-full">1. Cek Item</span>
+            <span class="text-white/40">→</span>
+            <span class="bg-forestLight text-white px-2.5 py-1 rounded-full">2. Data &amp; Bayar</span>
+            <span class="text-white/40">→</span>
+            <span class="bg-forestLight text-white/80 px-2.5 py-1 rounded-full">3. Struk &amp; WA</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Column: Items, Form, Payment, Cross-Sell -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Cart Items Card -->
+            <div class="bg-surface border border-borderline rounded-[28px] p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-display font-bold text-base sm:text-lg text-forest">Item Pilihanmu (${summary.totalQty} pcs)</h2>
+                <button onclick="navigateTo('katalog')" class="text-xs font-bold text-cranberry hover:underline cursor-pointer">+ Tambah Varian</button>
+              </div>
+
+              <div class="space-y-3">
+                ${summary.items
+                  .map(
+                    (item) => `
+                      <div class="bg-canvas border border-borderline rounded-2xl p-3 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                          <div class="w-14 h-14 rounded-xl overflow-hidden bg-surface border border-borderline shrink-0 flex items-center justify-center">
+                            <img
+                              src="${item.image}"
+                              alt="${escapeHtml(item.name)}"
+                              class="w-full h-full object-cover"
+                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            />
+                            <div class="hidden w-full h-full items-center justify-center">
+                              ${getFallbackIllustration(item, true)}
+                            </div>
+                          </div>
+                          <div class="min-w-0">
+                            <p class="font-display font-bold text-sm text-forest truncate">${escapeHtml(item.name)}</p>
+                            <p class="text-xs font-bold text-caramel mt-0.5">${formatRp(item.price)} / pcs</p>
+                          </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                          <div class="flex items-center bg-surface border border-borderline rounded-xl p-1 gap-1.5">
+                            <button onclick="updateCart('${item.id}', -1)" class="spring-btn w-7 h-7 rounded-lg bg-canvas hover:bg-cranberrySoft hover:text-cranberry font-bold text-forest flex items-center justify-center cursor-pointer">−</button>
+                            <span class="min-w-[20px] text-center text-xs font-extrabold text-forest">${item.qty}</span>
+                            <button onclick="updateCart('${item.id}', 1)" class="spring-btn w-7 h-7 rounded-lg bg-cranberry text-white font-bold flex items-center justify-center cursor-pointer">+</button>
+                          </div>
+                        </div>
+                      </div>
+                    `
+                  )
+                  .join('')}
+              </div>
+
+              ${
+                STORE_CONFIG.bundlePromo.active
+                  ? `
+                    <div class="mt-4 rounded-2xl px-4 py-3 text-xs font-bold ${
+                      summary.bundleApplied
+                        ? 'bg-amberSoft text-forest border border-amber'
+                        : 'bg-sageSoft text-forest border border-sage/30'
+                    }">
+                      ${
+                        summary.bundleApplied
+                          ? `✓ Paket Kolektor aktif! Kamu otomatis hemat ${formatRp(STORE_CONFIG.bundlePromo.discount)}.`
+                          : `Info Hemat: Tambah ${summary.qtyToBundle} pcs lagi untuk langsung dapat potongan ${formatRp(STORE_CONFIG.bundlePromo.discount)}!`
+                      }
+                    </div>
+                  `
+                  : ''
+              }
+            </div>
+
+            <!-- Customer Details Form -->
+            <div id="checkout-form-card" class="bg-surface border border-borderline rounded-[28px] p-5 sm:p-6 space-y-4">
+              <div>
+                <h2 class="font-display font-bold text-base sm:text-lg text-forest">Data Pembeli &amp; Pengiriman</h2>
+                <p class="text-xs text-forest/65 mt-0.5">Otomatis tersimpan rapi di Struk Digital dan format WhatsApp Admin.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-bold text-forest mb-1.5">Nama Lengkap <span class="text-cranberry">*</span></label>
+                  <input
+                    id="input-name"
+                    type="text"
+                    value="${escapeHtml(state.customer.name)}"
+                    oninput="updateCustomerField('name', this.value)"
+                    placeholder="Contoh: Rania Putri"
+                    class="w-full bg-canvas border border-borderline focus:border-cranberry rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-forest mb-1.5">No. WhatsApp Aktif <span class="text-cranberry">*</span></label>
+                  <input
+                    id="input-whatsapp"
+                    type="tel"
+                    value="${escapeHtml(state.customer.whatsapp)}"
+                    oninput="updateCustomerField('whatsapp', this.value)"
+                    placeholder="Contoh: 081234567890"
+                    class="w-full bg-canvas border border-borderline focus:border-cranberry rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-forest mb-1.5">Alamat Lengkap / Kos / Catatan <span class="text-cranberry">*</span></label>
+                <textarea
+                  id="input-address"
+                  rows="3"
+                  oninput="updateCustomerField('address', this.value)"
+                  placeholder="Tulis alamat rumah/kos, kampus/sekolah (jika COD), atau request warna..."
+                  class="w-full bg-canvas border border-borderline focus:border-cranberry rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium outline-none resize-none"
+                >${escapeHtml(state.customer.address)}</textarea>
+
+                <!-- Quick-Note Chips -->
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  <button type="button" onclick="appendQuickNote('Tolong packing ekstra aman ya')" class="spring-btn text-[11px] font-bold bg-canvas hover:bg-cranberrySoft border border-borderline text-forest/80 px-2.5 py-1 rounded-full cursor-pointer">
+                    + Packing ekstra aman
+                  </button>
+                  <button type="button" onclick="appendQuickNote('Request warna cerah jika ready')" class="spring-btn text-[11px] font-bold bg-canvas hover:bg-cranberrySoft border border-borderline text-forest/80 px-2.5 py-1 rounded-full cursor-pointer">
+                    + Request warna cerah
+                  </button>
+                  <button type="button" onclick="appendQuickNote('Order patungan bareng teman')" class="spring-btn text-[11px] font-bold bg-canvas hover:bg-cranberrySoft border border-borderline text-forest/80 px-2.5 py-1 rounded-full cursor-pointer">
+                    + Patungan bareng teman
+                  </button>
+                </div>
+              </div>
+
+              <!-- Optional Free Gift Note -->
+              <div class="bg-cranberrySoft/75 border border-cranberry/20 rounded-2xl p-3.5">
+                <label class="flex items-center gap-2.5 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    ${state.customer.isGift ? 'checked' : ''}
+                    onchange="toggleGiftOption(this.checked)"
+                    class="w-4 h-4 accent-cranberry rounded cursor-pointer"
+                  />
+                  <span class="text-xs font-bold text-forest">Kirim sebagai kado (+ Kartu Ucapan Gratis!)</span>
+                </label>
+                ${
+                  state.customer.isGift
+                    ? `
+                      <input
+                        type="text"
+                        value="${escapeHtml(state.customer.giftNote)}"
+                        oninput="updateCustomerField('giftNote', this.value)"
+                        placeholder="Tulis ucapan singkat (misal: Happy Birthday Bestie!)"
+                        class="mt-2.5 w-full bg-surface border border-cranberry/30 focus:border-cranberry rounded-xl px-3 py-2 text-xs font-medium outline-none"
+                      />
+                    `
+                    : ''
+                }
+              </div>
+            </div>
+
+            <!-- Payment Method Selector -->
+            <div class="bg-surface border border-borderline rounded-[28px] p-5 sm:p-6">
+              <h2 class="font-display font-bold text-base sm:text-lg text-forest mb-3">Metode Pembayaran</h2>
+
+              <div class="grid grid-cols-3 gap-2 mb-4">
+                <button type="button" onclick="setPaymentGroup('qris')" class="spring-btn py-2.5 px-3 rounded-xl text-xs font-bold border cursor-pointer ${
+                  state.paymentGroup === 'qris'
+                    ? 'bg-forest text-amber border-forest'
+                    : 'bg-canvas text-forest border-borderline hover:bg-sageSoft'
+                }">QRIS</button>
+                <button type="button" onclick="setPaymentGroup('ewallet')" class="spring-btn py-2.5 px-3 rounded-xl text-xs font-bold border cursor-pointer ${
+                  state.paymentGroup === 'ewallet'
+                    ? 'bg-forest text-amber border-forest'
+                    : 'bg-canvas text-forest border-borderline hover:bg-sageSoft'
+                }">E-Wallet</button>
+                <button type="button" onclick="setPaymentGroup('bank')" class="spring-btn py-2.5 px-3 rounded-xl text-xs font-bold border cursor-pointer ${
+                  state.paymentGroup === 'bank'
+                    ? 'bg-forest text-amber border-forest'
+                    : 'bg-canvas text-forest border-borderline hover:bg-sageSoft'
+                }">Transfer Bank</button>
+              </div>
+
+              ${
+                state.paymentGroup === 'ewallet'
+                  ? `
+                    <div class="flex flex-wrap gap-2 mb-4">
+                      ${['gopay', 'ovo', 'dana']
+                        .map(
+                          (k) => `
+                            <button type="button" onclick="setPaymentSub('${k}')" class="spring-btn px-3.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
+                              state.paymentSub === k
+                                ? 'bg-cranberry text-white border-cranberry'
+                                : 'bg-canvas text-forest border-borderline'
+                            }">${STORE_CONFIG.paymentAccounts[k].label}</button>
+                          `
+                        )
+                        .join('')}
+                    </div>
+                  `
+                  : state.paymentGroup === 'bank'
+                  ? `
+                    <div class="flex flex-wrap gap-2 mb-4">
+                      ${['bca', 'bni', 'bri', 'mandiri']
+                        .map(
+                          (k) => `
+                            <button type="button" onclick="setPaymentSub('${k}')" class="spring-btn px-3.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
+                              state.paymentSub === k
+                                ? 'bg-cranberry text-white border-cranberry'
+                                : 'bg-canvas text-forest border-borderline'
+                            }">${k.toUpperCase()}</button>
+                          `
+                        )
+                        .join('')}
+                    </div>
+                  `
+                  : ''
+              }
+
+              <!-- Payment Details Box -->
+              <div class="bg-canvas border border-borderline rounded-2xl p-4">
+                ${
+                  state.paymentGroup === 'qris'
+                    ? `
+                      <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div class="w-36 h-36 rounded-2xl bg-surface border border-borderline overflow-hidden flex items-center justify-center shrink-0 p-2">
+                          <img
+                            src="${STORE_CONFIG.qrisImage}"
+                            alt="QRIS Cranberry Stuff"
+                            class="w-full h-full object-contain"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                          />
+                          <div class="hidden w-full h-full flex-col items-center justify-center text-center p-1">
+                            <svg class="w-16 h-16 text-forest" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                              <rect x="6" y="6" width="18" height="18" rx="3"/>
+                              <rect x="40" y="6" width="18" height="18" rx="3"/>
+                              <rect x="6" y="40" width="18" height="18" rx="3"/>
+                              <rect x="12" y="12" width="6" height="6" fill="currentColor"/>
+                              <rect x="46" y="12" width="6" height="6" fill="currentColor"/>
+                              <rect x="12" y="46" width="6" height="6" fill="currentColor"/>
+                              <path d="M32 32h10v10H32zM48 48h10v10H48zM32 48h8M48 32h10" stroke-linecap="round"/>
+                            </svg>
+                            <span class="text-[10px] font-bold text-caramel mt-1">qris.jpeg</span>
+                          </div>
+                        </div>
+                        <div class="text-center sm:text-left">
+                          <p class="font-display font-bold text-sm text-forest">${escapeHtml(activeAccount.label)}</p>
+                          <p class="text-xs text-forest/70 mt-1 leading-relaxed">${escapeHtml(activeAccount.note)}</p>
+                          <span class="inline-block mt-2.5 text-[11px] font-bold bg-sageSoft text-forest px-3 py-1 rounded-full">
+                            Bisa juga minta QRIS langsung ke Admin WA
+                          </span>
+                        </div>
+                      </div>
+                    `
+                    : `
+                      <div class="flex items-center justify-between gap-3">
+                        <div>
+                          <p class="text-[11px] font-bold text-cranberry uppercase tracking-wider">${escapeHtml(activeAccount.label)}</p>
+                          <p class="font-display font-extrabold text-lg text-forest mt-0.5">${escapeHtml(activeAccount.account)}</p>
+                          <p class="text-xs text-forest/70 mt-0.5">a.n. ${escapeHtml(activeAccount.holder)}</p>
+                        </div>
+                        <button type="button" onclick="copyText('${escapeHtml(activeAccount.account)}', 'Nomor rekening/e-wallet disalin!')" class="spring-btn bg-forest text-amber text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer shrink-0">
+                          Salin Nomor
+                        </button>
+                      </div>
+                      <p class="text-[11px] text-forest/65 mt-2.5 pt-2.5 border-t border-borderline">${escapeHtml(activeAccount.note)}</p>
+                    `
+                }
+              </div>
+            </div>
+
+            ${
+              missingProducts.length > 0
+                ? `
+                  <!-- Quick 1-Click Cross-Sell -->
+                  <div class="bg-surface border border-borderline rounded-[28px] p-5">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <div>
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-cranberry">Sekalian Lengkapi Pesananmu?</p>
+                        <h3 class="font-display font-bold text-sm sm:text-base text-forest">
+                          ${
+                            summary.qtyToBundle > 0
+                              ? `Tambah ${summary.qtyToBundle} lagi biar langsung hemat ${formatRp(STORE_CONFIG.bundlePromo.discount)}!`
+                              : 'Tambah varian lain sekalian hemat ongkir:'
+                          }
+                        </h3>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      ${missingProducts
+                        .slice(0, 2)
+                        .map(
+                          (mp) => `
+                            <div class="bg-canvas border border-borderline rounded-2xl p-3 flex items-center justify-between gap-2.5">
+                              <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-11 h-11 rounded-xl overflow-hidden bg-surface border border-borderline flex items-center justify-center shrink-0">
+                                  <img
+                                    src="${mp.image}"
+                                    alt="${escapeHtml(mp.name)}"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                                  />
+                                  <div class="hidden w-full h-full items-center justify-center">
+                                    ${getFallbackIllustration(mp, true)}
+                                  </div>
+                                </div>
+                                <div class="min-w-0">
+                                  <p class="text-xs font-bold text-forest truncate">${escapeHtml(mp.name)}</p>
+                                  <p class="text-[11px] font-bold text-caramel">${formatRp(mp.price)}</p>
+                                </div>
+                              </div>
+                              <button type="button" onclick="updateCart('${mp.id}', 1)" class="spring-btn shrink-0 bg-cranberry hover:bg-cranberryHover text-white text-[11px] font-bold px-3 py-1.5 rounded-xl cursor-pointer">
+                                + Tambah
+                              </button>
+                            </div>
+                          `
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+                `
+                : ''
+            }
+          </div>
+
+          <!-- Right Column: Sticky Order Summary + Student Split Bill Helper -->
+          <div class="lg:col-span-5 space-y-4 sticky top-20">
+            <div class="bg-forest text-white rounded-[28px] p-6 border border-forestLight">
+              <h2 class="font-display font-bold text-lg text-white mb-4">Ringkasan Pesanan</h2>
+
+              <div class="space-y-2.5 text-xs sm:text-sm pb-4 border-b border-white/15">
+                ${summary.items
+                  .map(
+                    (i) => `
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-white/80 truncate">${escapeHtml(i.name)} <span class="text-amber font-bold">×${i.qty}</span></span>
+                        <span class="font-bold shrink-0">${formatRp(i.lineTotal)}</span>
+                      </div>
+                    `
+                  )
+                  .join('')}
+              </div>
+
+              <div class="py-4 space-y-2 text-xs sm:text-sm border-b border-white/15">
+                <div class="flex justify-between text-white/75">
+                  <span>Subtotal (${summary.totalQty} pcs)</span>
+                  <span class="font-semibold text-white">${formatRp(summary.subtotal)}</span>
+                </div>
+                ${
+                  summary.bundleApplied
+                    ? `
+                      <div class="flex justify-between text-amber font-bold">
+                        <span>${escapeHtml(STORE_CONFIG.bundlePromo.label)}</span>
+                        <span>− ${formatRp(summary.discount)}</span>
+                      </div>
+                    `
+                    : ''
+                }
+                <div class="flex justify-between text-white/75">
+                  <span>Metode Bayar</span>
+                  <span class="font-semibold text-white">${escapeHtml(activeAccount.label)}</span>
+                </div>
+              </div>
+
+              <div class="pt-4 pb-5 flex items-end justify-between">
+                <div>
+                  <p class="text-[11px] text-white/65 font-medium">Total Pembayaran</p>
+                  <p class="text-[10px] text-white/50">(Belum termasuk ongkir paket)</p>
+                </div>
+                <p class="font-display font-extrabold text-2xl text-amber">${formatRp(summary.grandTotal)}</p>
+              </div>
+
+              <div class="space-y-2.5">
+                <button type="button" onclick="submitOrderAndOpenWhatsApp()" class="spring-btn w-full bg-amber hover:bg-amber/90 text-forest font-extrabold text-sm py-3.5 px-4 rounded-2xl cursor-pointer shadow-sm">
+                  Pesan via WhatsApp &amp; Simpan Struk →
+                </button>
+                <button type="button" onclick="copyCurrentOrderText()" class="spring-btn w-full bg-forestLight hover:bg-white/15 border border-white/15 text-white font-semibold text-xs py-2.5 px-4 rounded-2xl cursor-pointer">
+                  Salin Format Pesanan Saja
+                </button>
+              </div>
+
+              <p class="text-[11px] text-white/65 text-center mt-3.5 leading-relaxed">
+                Struk digital &amp; stempel kolektor otomatis tersimpan di tab <strong>Rekap Saya</strong>.
+              </p>
+            </div>
+
+            <!-- Student & Campus Split-Order Card (Patungan Kelas / Kos) -->
+            <div class="bg-surface border border-borderline rounded-[24px] p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-cranberry">Fitur Anak Kelas &amp; Kos</p>
+                  <h3 class="font-display font-bold text-sm text-forest">Hitung Patungan Bareng Teman</h3>
+                </div>
+                <div class="flex items-center gap-1 bg-canvas border border-borderline rounded-full p-0.5">
+                  ${[2, 3, 4]
+                    .map(
+                      (n) => `
+                        <button type="button" onclick="setSplitPeople(${n})" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold cursor-pointer transition-colors ${
+                          state.splitPeople === n
+                            ? 'bg-cranberry text-white'
+                            : 'text-forest/70 hover:text-forest'
+                        }">${n} org</button>
+                      `
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <div class="bg-canvas border border-borderline rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[11px] text-forest/70">Estimasi patungan (${state.splitPeople} orang):</p>
+                  <p class="font-display font-extrabold text-lg text-cranberry">${formatRp(splitPerPerson)} <span class="text-xs font-semibold text-forest/65">/ orang</span></p>
+                </div>
+                <button type="button" onclick="copySplitGroupSummary()" class="spring-btn shrink-0 bg-forest text-amber text-[11px] font-extrabold px-3.5 py-2 rounded-xl cursor-pointer">
+                  Share ke Grup
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setSplitPeople(n) {
+      state.splitPeople = n;
+      triggerHaptic(8);
+      renderCheckout();
+    }
+
+    function copySplitGroupSummary() {
+      const summary = getCartSummary();
+      const perPerson = Math.ceil(summary.grandTotal / state.splitPeople);
+      const lines = [
+        `Yuk patungan beli squishy di *${STORE_CONFIG.storeName}* biar hemat ongkir!`,
+        ``,
+        ...summary.items.map((i) => `- ${i.name} (${i.qty} pcs): ${formatRp(i.lineTotal)}`),
+        ``,
+        summary.bundleApplied
+          ? `Diskon Paket Kolektor (3+ pcs): -${formatRp(summary.discount)}`
+          : `Info: Tambah ${summary.qtyToBundle} pcs lagi biar dapat diskon Rp 5.000!`,
+        `*Total Belanja: ${formatRp(summary.grandTotal)}*`,
+        `Kalau patungan ${state.splitPeople} orang: *~${formatRp(perPerson)} / orang* (belum ongkir).`,
+        ``,
+        `Ada yang mau ikut titip varian lain?`,
+      ];
+      copyText(lines.join('\n'), 'Info patungan disalin, siap paste ke grup kelas/kos!');
+    }
+
+    function updateCustomerField(field, value) {
+      state.customer[field] = value;
+      savePersistedData();
+    }
+
+    function toggleGiftOption(checked) {
+      state.customer.isGift = checked;
+      savePersistedData();
+      renderCheckout();
+    }
+
+    function appendQuickNote(noteText) {
+      const current = (state.customer.address || '').trim();
+      if (current.includes(noteText)) {
+        showToast('Catatan tersebut sudah ditambahkan');
+        return;
+      }
+      state.customer.address = current ? `${current} | ${noteText}` : noteText;
+      savePersistedData();
+      const textarea = document.getElementById('input-address');
+      if (textarea) textarea.value = state.customer.address;
+      triggerHaptic(8);
+      showToast('Catatan cepat ditambahkan');
+    }
+
+    function setPaymentGroup(group) {
+      state.paymentGroup = group;
+      if (group === 'qris') state.paymentSub = 'qris';
+      if (group === 'ewallet') state.paymentSub = 'gopay';
+      if (group === 'bank') state.paymentSub = 'bca';
+      triggerHaptic(8);
+      renderCheckout();
+    }
+
+    function setPaymentSub(sub) {
+      state.paymentSub = sub;
+      triggerHaptic(8);
+      renderCheckout();
+    }
+
+    function buildWhatsAppMessage(order) {
+      const lines = [
+        `Halo Admin *${STORE_CONFIG.storeName}*! Saya mau konfirmasi pesanan squishy ya:`,
+        ``,
+        `No. Nota: *${order.id}*`,
+        `Tanggal: ${order.dateFormatted}`,
+        ``,
+        `*Daftar Pesanan:*`,
+        ...order.items.map(
+          (i, idx) => `${idx + 1}. ${i.name} (${i.qty} pcs) : ${formatRp(i.lineTotal)}`
+        ),
+        ``,
+      ];
+
+      if (order.discount > 0) {
+        lines.push(`Subtotal: ${formatRp(order.subtotal)}`);
+        lines.push(`Diskon Paket Kolektor: -${formatRp(order.discount)}`);
+      }
+      lines.push(`*Total Bayar: ${formatRp(order.total)}*`);
+      lines.push(`Metode Bayar: ${order.paymentLabel}`);
+      lines.push(``);
+      lines.push(`*Data Pembeli:*`);
+      lines.push(`Nama: ${order.customer.name}`);
+      lines.push(`WhatsApp: ${order.customer.whatsapp}`);
+      lines.push(`Alamat/Catatan: ${order.customer.address}`);
+      if (order.customer.isGift) {
+        lines.push(`Kartu Ucapan Kado: ${order.customer.giftNote || '(Minta kartu ucapan polos)'}`);
+      }
+      lines.push(``);
+      lines.push(`Mohon info total ongkir / konfirmasi pembayarannya ya kak. Terima kasih!`);
+
+      return lines.join('\n');
+    }
+
+    function validateCheckoutForm() {
+      const name = (state.customer.name || '').trim();
+      const wa = (state.customer.whatsapp || '').trim();
+      const addr = (state.customer.address || '').trim();
+
+      if (!name || !wa || !addr) {
+        triggerHaptic(24);
+        triggerAnimClass('checkout-form-card', 'anim-shake');
+        showToast('Lengkapi Nama, No. WhatsApp, dan Alamat dulu ya!', true);
+        if (!name) document.getElementById('input-name')?.focus();
+        else if (!wa) document.getElementById('input-whatsapp')?.focus();
+        else document.getElementById('input-address')?.focus();
+        return false;
+      }
+      return true;
+    }
+
+    function createOrderObject() {
+      const summary = getCartSummary();
+      const activeAccount = STORE_CONFIG.paymentAccounts[state.paymentSub] || STORE_CONFIG.paymentAccounts.qris;
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const id = `CS-${now.getFullYear()}${pad(now.getMonth() + 1)}-${rand}`;
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      const dateFormatted = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}, ${pad(now.getHours())}.${pad(now.getMinutes())}`;
+
+      return {
+        id,
+        dateFormatted,
+        status: 'Menunggu Konfirmasi WA',
+        items: summary.items.map((i) => ({
+          id: i.id,
+          name: i.name,
+          price: i.price,
+          qty: i.qty,
+          lineTotal: i.lineTotal,
+        })),
+        totalQty: summary.totalQty,
+        subtotal: summary.subtotal,
+        discount: summary.discount,
+        total: summary.grandTotal,
+        paymentLabel: activeAccount.label,
+        paymentAccount: activeAccount.account,
+        customer: { ...state.customer },
+      };
+    }
+
+    function copyCurrentOrderText() {
+      if (!validateCheckoutForm()) return;
+      const previewOrder = createOrderObject();
+      copyText(buildWhatsAppMessage(previewOrder), 'Format pesanan disalin, siap paste ke WhatsApp!');
+    }
+
+    function submitOrderAndOpenWhatsApp() {
+      if (!validateCheckoutForm()) return;
+
+      const order = createOrderObject();
+      state.orders.unshift(order);
+      state.selectedReceiptId = order.id;
+      state.cart = {};
+      savePersistedData();
+
+      fireConfettiBurst();
+      triggerHaptic(18);
+      syncAllUI();
+      navigateTo('rekap');
+      showToast(`Pesanan ${order.id} tersimpan! Membuka WhatsApp Admin...`);
+
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+        buildWhatsAppMessage(order)
+      )}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 9. RENDER PAGE 3: REKAP SAYA (BUKU KOLEKSI + COLLECTOR PASS + STRUK)
+    // =========================================================================
+    function renderRekap() {
+      const container = document.getElementById('rekap-container');
+      if (!container) return;
+
+      const ownedIds = new Set();
+      state.orders.forEach((o) => o.items.forEach((i) => ownedIds.add(i.id)));
+      const totalVariants = STORE_CONFIG.products.length;
+      const ownedCount = ownedIds.size;
+      const collectionPct = Math.round((ownedCount / totalVariants) * 100);
+
+      const stampTarget = STORE_CONFIG.stampTarget;
+      const stampCount = Math.min(stampTarget, state.orders.length);
+      const levelLabel =
+        stampCount >= stampTarget
+          ? 'Master Collector'
+          : stampCount >= 3
+          ? 'Active Collector'
+          : stampCount >= 1
+          ? 'Rising Collector'
+          : 'Starter Collector';
+
+      if (state.orders.length > 0 && !state.orders.some((o) => o.id === state.selectedReceiptId)) {
+        state.selectedReceiptId = state.orders[0].id;
+      }
+      const selectedOrder = state.orders.find((o) => o.id === state.selectedReceiptId) || null;
+      const nextWishlist = STORE_CONFIG.products.find((p) => !ownedIds.has(p.id)) || STORE_CONFIG.products[0];
+
+      container.innerHTML = `
+        <!-- TOP ROW: BUKU KOLEKSI & COLLECTOR PASS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch mb-6">
+          <!-- Buku Koleksi Varian (7 Cols) -->
+          <div class="lg:col-span-7 bg-surface border border-borderline rounded-[28px] p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div>
+                  <h2 class="font-display font-bold text-base sm:text-lg text-forest">Buku Koleksi Varian</h2>
+                  <p class="text-xs text-forest/65">Kumpulkan ke-4 squishy Cranberry Stuff biar meja belajar atau kosan makin estetik!</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="bg-sageSoft text-forest text-xs font-extrabold px-3 py-1 rounded-full">
+                    ${ownedCount}/${totalVariants} Terkumpul
+                  </span>
+                  <button onclick="shareCollectionFlex()" class="spring-btn bg-cranberrySoft hover:bg-cranberry hover:text-white border border-cranberry/25 text-cranberry text-[11px] font-bold px-2.5 py-1 rounded-full cursor-pointer" title="Salin teks untuk dibagikan">
+                    Bagikan
+                  </button>
+                </div>
+              </div>
+
+              <!-- Progress Bar Koleksi -->
+              <div class="w-full h-2 bg-canvas rounded-full overflow-hidden border border-borderline mb-4">
+                <div class="h-full bg-cranberry rounded-full transition-all duration-500" style="width: ${collectionPct}%"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${STORE_CONFIG.products
+                .map((p) => {
+                  const owned = ownedIds.has(p.id);
+                  return `
+                    <div class="rounded-2xl p-2.5 border text-center flex flex-col items-center justify-between ${
+                      owned
+                        ? 'bg-sageSoft/60 border-sage/45'
+                        : 'bg-canvas border-borderline'
+                    }">
+                      <div class="w-14 h-14 rounded-xl overflow-hidden bg-surface border border-borderline flex items-center justify-center mb-2 ${
+                        owned ? '' : 'opacity-75 grayscale-[35%]'
+                      }">
+                        <img
+                          src="${p.image}"
+                          alt="${escapeHtml(p.name)}"
+                          class="w-full h-full object-cover"
+                          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        />
+                        <div class="hidden w-full h-full items-center justify-center">
+                          ${getFallbackIllustration(p, true)}
+                        </div>
+                      </div>
+                      <p class="text-[11px] font-bold text-forest leading-tight line-clamp-1 mb-2">${escapeHtml(p.name)}</p>
+                      ${
+                        owned
+                          ? `<span class="text-[10px] font-extrabold bg-sage text-white px-2.5 py-0.5 rounded-full">OWNED ✓</span>`
+                          : `<button onclick="updateCart('${p.id}', 1); navigateTo('pesan')" class="spring-btn text-[10px] font-bold bg-surface hover:bg-cranberry hover:text-white text-forest border border-borderline px-2.5 py-0.5 rounded-full cursor-pointer">+ Incar</button>`
+                      }
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Cranberry Collector Pass (5 Cols) -->
+          <div class="lg:col-span-5 bg-forest text-white border border-forestLight rounded-[28px] p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber">Cranberry Collector Pass</p>
+                <h2 class="font-display font-bold text-lg text-white mt-0.5">${levelLabel}</h2>
+                <p class="text-xs text-white/75 mt-1">
+                  ${
+                    stampCount >= stampTarget
+                      ? 'Selamat! 5 Stempel penuh, yuk chat admin untuk klaim bonus kolektormu!'
+                      : `Kurang ${stampTarget - stampCount} transaksi lagi untuk buka Bonus Stempel #5.`
+                  }
+                </p>
+              </div>
+              <span class="shrink-0 bg-cranberry text-white text-xs font-extrabold px-3 py-1 rounded-full">
+                ${stampCount}/${stampTarget}
+              </span>
+            </div>
+
+            <!-- 5 Circular Stamps -->
+            <div class="relative my-5">
+              <div class="absolute top-1/2 left-5 right-5 border-t-2 border-dashed border-white/20 -translate-y-1/2 pointer-events-none"></div>
+              <div class="relative z-10 grid grid-cols-5 gap-2">
+                ${Array.from({ length: stampTarget })
+                  .map((_, i) => {
+                    const num = i + 1;
+                    const filled = num <= stampCount;
+                    const isBonus = num === stampTarget;
+
+                    if (filled) {
+                      return `
+                        <div class="flex flex-col items-center">
+                          <div class="stamp-slam w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-amber text-forest border-2 border-white/80 flex items-center justify-center shadow-md font-display font-extrabold text-sm">
+                            ✓
+                          </div>
+                          <span class="text-[10px] font-bold text-amber mt-1.5">${isBonus ? 'BONUS' : `#${num}`}</span>
+                        </div>
+                      `;
+                    }
+
+                    if (isBonus) {
+                      return `
+                        <div class="flex flex-col items-center">
+                          <div class="bonus-wiggle w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-cranberry text-white border-2 border-dashed border-amber flex items-center justify-center shadow-sm">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                              <polyline points="20 12 20 22 4 22 4 12" />
+                              <rect x="2" y="7" width="20" height="5" />
+                              <line x1="12" y1="22" x2="12" y2="7" />
+                              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                            </svg>
+                          </div>
+                          <span class="text-[10px] font-extrabold text-amber mt-1.5">Bonus</span>
+                        </div>
+                      `;
+                    }
+
+                    return `
+                      <div class="flex flex-col items-center">
+                        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-forestLight text-white/55 border-2 border-dashed border-white/25 flex items-center justify-center font-display font-bold text-xs">
+                          ${num}
+                        </div>
+                        <span class="text-[10px] font-medium text-white/50 mt-1.5">#${num}</span>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+
+            <div class="bg-forestLight border border-white/10 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-[11px]">
+              <span class="text-white/80">Bonus Stempel #5: Hadiah / Potongan Spesial</span>
+              <button onclick="openQuickWhatsApp('Halo Admin Cranberry Stuff! Saya mau tanya info bonus Stempel Kolektor #5 ya!')" class="text-amber font-extrabold hover:underline shrink-0 cursor-pointer">
+                Tanya Admin →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM ROW: DAFTAR RIWAYAT & STRUK DIGITAL -->
+        ${
+          state.orders.length === 0
+            ? `
+              <div class="bg-surface border border-borderline rounded-[28px] p-8 sm:p-10 text-center">
+                <h3 class="font-display font-bold text-lg text-forest">Belum Ada Riwayat Transaksi</h3>
+                <p class="text-xs sm:text-sm text-forest/70 mt-1.5 max-w-md mx-auto">
+                  Begitu kamu melakukan pemesanan pertama, struk digital otomatis muncul di sini dan Stempel Kolektor #1 langsung menyala!
+                </p>
+                <button onclick="navigateTo('katalog')" class="spring-btn mt-5 bg-cranberry hover:bg-cranberryHover text-white text-xs sm:text-sm font-extrabold px-5 py-3 rounded-full cursor-pointer">
+                  Mulai Pesan Pertamamu →
+                </button>
+              </div>
+            `
+            : `
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <!-- Left Panel: Daftar Riwayat (5 Cols) -->
+                <div class="lg:col-span-5 bg-surface border border-borderline rounded-[28px] p-5 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-3.5">
+                      <h3 class="font-display font-bold text-base text-forest">Daftar Riwayat (${state.orders.length})</h3>
+                      <span class="text-[11px] font-semibold text-caramel">Pilih untuk lihat nota</span>
+                    </div>
+
+                    <div class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
+                      ${state.orders
+                        .map((o) => {
+                          const active = o.id === selectedOrder?.id;
+                          return `
+                            <button onclick="selectReceipt('${o.id}')" class="spring-btn w-full text-left rounded-2xl p-4 border transition-all cursor-pointer ${
+                              active
+                                ? 'bg-forest text-white border-forest shadow-sm'
+                                : 'bg-canvas text-forest border-borderline hover:bg-cranberrySoft/60'
+                            }">
+                              <div class="flex items-center justify-between gap-2">
+                                <span class="font-display font-bold text-xs ${active ? 'text-amber' : 'text-forest'}">${escapeHtml(o.id)}</span>
+                                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                                  active ? 'bg-forestLight text-white' : 'bg-surface text-forest border border-borderline'
+                                }">${escapeHtml(o.status)}</span>
+                              </div>
+                              <p class="text-[11px] mt-1 ${active ? 'text-white/70' : 'text-forest/65'}">${escapeHtml(o.dateFormatted)}</p>
+                              <div class="mt-2.5 pt-2 border-t ${active ? 'border-white/15' : 'border-borderline'} flex items-center justify-between text-xs">
+                                <span class="${active ? 'text-white/85' : 'text-forest/80'} font-medium truncate pr-2">${o.totalQty} pcs • ${escapeHtml(o.paymentLabel)}</span>
+                                <span class="font-display font-extrabold shrink-0 ${active ? 'text-amber' : 'text-cranberry'}">${formatRp(o.total)}</span>
+                              </div>
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>
+                  </div>
+
+                  <!-- Bottom Next-Wishlist Card so Left Column Stays Balanced -->
+                  <div class="mt-5 pt-4 border-t border-borderline">
+                    <div class="bg-cranberrySoft/80 border border-cranberry/20 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                      <div class="min-w-0">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-cranberry">
+                          ${ownedCount < totalVariants ? 'Lengkapi Koleksimu' : 'Kolektor Sejati 4/4!'}
+                        </p>
+                        <p class="text-xs font-bold text-forest truncate mt-0.5">
+                          ${ownedCount < totalVariants ? `Incar berikutnya: ${escapeHtml(nextWishlist.name)}` : 'Semua 4 varian sudah kamu miliki!'}
+                        </p>
+                      </div>
+                      <button onclick="updateCart('${nextWishlist.id}', 1); navigateTo('pesan')" class="spring-btn shrink-0 bg-cranberry text-white text-[11px] font-extrabold px-3 py-2 rounded-xl cursor-pointer">
+                        ${ownedCount < totalVariants ? '+ Incar' : 'Order Lagi'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Panel: Struk Digital (7 Cols) -->
+                <div class="lg:col-span-7 flex">
+                  <div id="printable-receipt" class="w-full bg-surface border border-borderline rounded-[28px] overflow-hidden flex flex-col justify-between shadow-xs">
+                    <!-- Terminal-Style Deep Pine Header -->
+                    <div class="bg-forest text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                      <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-cranberry"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-sage"></span>
+                        <span class="ml-2 text-xs font-bold tracking-wide text-white/90">Struk Digital #${escapeHtml(selectedOrder.id)}</span>
+                      </div>
+
+                      <select
+                        onchange="updateOrderStatus('${selectedOrder.id}', this.value)"
+                        class="no-print bg-forestLight border border-white/20 text-white text-[11px] font-bold rounded-full px-3 py-1 outline-none cursor-pointer"
+                      >
+                        ${['Menunggu Konfirmasi WA', 'Sudah Bayar', 'Diproses / Dikirim', 'Selesai']
+                          .map(
+                            (st) =>
+                              `<option value="${st}" ${selectedOrder.status === st ? 'selected' : ''}>${st}</option>`
+                          )
+                          .join('')}
+                      </select>
+                    </div>
+
+                    <!-- Receipt Body -->
+                    <div class="p-5 sm:p-6 flex-1 space-y-5">
+                      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-dashed border-borderline">
+                        <div>
+                          <h3 class="font-display font-extrabold text-xl text-forest">${STORE_CONFIG.storeName}</h3>
+                          <p class="text-xs text-forest/65 mt-0.5">WhatsApp Admin: ${STORE_CONFIG.whatsappDisplay}</p>
+                        </div>
+                        <div class="text-left sm:text-right">
+                          <p class="font-display font-bold text-xs text-cranberry">${escapeHtml(selectedOrder.id)}</p>
+                          <p class="text-[11px] text-forest/65 mt-0.5">${escapeHtml(selectedOrder.dateFormatted)}</p>
+                        </div>
+                      </div>
+
+                      <!-- Info Pembeli -->
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-canvas rounded-2xl p-3.5 border border-borderline">
+                        <div>
+                          <p class="text-[10px] font-bold uppercase tracking-wider text-caramel">Pembeli</p>
+                          <p class="font-bold text-forest mt-0.5">${escapeHtml(selectedOrder.customer.name)}</p>
+                          <p class="text-forest/70">${escapeHtml(selectedOrder.customer.whatsapp)}</p>
+                        </div>
+                        <div>
+                          <p class="text-[10px] font-bold uppercase tracking-wider text-caramel">Alamat / Catatan</p>
+                          <p class="text-forest/85 mt-0.5 leading-relaxed">${escapeHtml(selectedOrder.customer.address)}</p>
+                          ${
+                            selectedOrder.customer.isGift
+                              ? `<p class="text-cranberry font-bold mt-1">Kado: ${escapeHtml(selectedOrder.customer.giftNote || 'Kartu ucapan gratis')}</p>`
+                              : ''
+                          }
+                        </div>
+                      </div>
+
+                      <!-- Itemized List -->
+                      <div class="space-y-2.5">
+                        ${selectedOrder.items
+                          .map(
+                            (item) => `
+                              <div class="flex items-center justify-between gap-3 text-xs sm:text-sm">
+                                <div>
+                                  <p class="font-bold text-forest">${escapeHtml(item.name)}</p>
+                                  <p class="text-[11px] text-forest/60">${item.qty} pcs × ${formatRp(item.price)}</p>
+                                </div>
+                                <p class="font-bold text-forest shrink-0">${formatRp(item.lineTotal)}</p>
+                              </div>
+                            `
+                          )
+                          .join('')}
+                      </div>
+
+                      <!-- Totals -->
+                      <div class="pt-4 border-t border-dashed border-borderline space-y-1.5 text-xs">
+                        <div class="flex justify-between text-forest/70">
+                          <span>Jumlah Item</span>
+                          <span class="font-bold text-forest">${selectedOrder.totalQty} pcs</span>
+                        </div>
+                        <div class="flex justify-between text-forest/70">
+                          <span>Metode Pembayaran</span>
+                          <span class="font-bold text-forest">${escapeHtml(selectedOrder.paymentLabel)}</span>
+                        </div>
+                        ${
+                          selectedOrder.discount > 0
+                            ? `
+                              <div class="flex justify-between text-sage font-bold">
+                                <span>Diskon Paket Kolektor</span>
+                                <span>− ${formatRp(selectedOrder.discount)}</span>
+                              </div>
+                            `
+                            : ''
+                        }
+                        <div class="pt-2.5 mt-2 border-t border-borderline flex items-center justify-between">
+                          <span class="font-display font-bold text-sm text-forest">Total Dibayar</span>
+                          <span class="font-display font-extrabold text-xl text-cranberry">${formatRp(selectedOrder.total)}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Receipt Footer Actions -->
+                    <div class="no-print bg-canvas px-5 py-4 border-t border-borderline flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap gap-2">
+                        <button onclick="resendOrderToWhatsApp('${selectedOrder.id}')" class="spring-btn bg-forest text-amber text-xs font-extrabold py-2.5 px-4 rounded-xl cursor-pointer">
+                          Kirim Ulang ke WA
+                        </button>
+                        <button onclick="copyReceiptById('${selectedOrder.id}')" class="spring-btn bg-surface border border-borderline text-forest text-xs font-bold py-2.5 px-3.5 rounded-xl cursor-pointer">
+                          Salin Struk
+                        </button>
+                        <button onclick="window.print()" class="spring-btn bg-surface border border-borderline text-forest text-xs font-bold py-2.5 px-3.5 rounded-xl cursor-pointer">
+                          Cetak
+                        </button>
+                      </div>
+
+                      <div class="flex items-center gap-2">
+                        <button onclick="reorderFromHistory('${selectedOrder.id}')" class="spring-btn bg-amber text-forest text-xs font-bold py-2.5 px-3.5 rounded-xl cursor-pointer">
+                          Pesan Lagi
+                        </button>
+                        <button onclick="toggleDeleteOrder('${selectedOrder.id}')" class="spring-btn text-xs font-bold py-2.5 px-3 rounded-xl border cursor-pointer ${
+                          state.pendingDeleteOrderId === selectedOrder.id
+                            ? 'bg-cranberry text-white border-cranberry'
+                            : 'bg-surface text-forest/60 border-borderline hover:text-cranberry hover:border-cranberry/40'
+                        }">
+                          ${state.pendingDeleteOrderId === selectedOrder.id ? 'Yakin Hapus?' : 'Hapus'}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `
+        }
+      `;
+    }
+
+    function selectReceipt(orderId) {
+      state.selectedReceiptId = orderId;
+      state.pendingDeleteOrderId = null;
+      triggerHaptic(10);
+      renderRekap();
+      triggerAnimClass('printable-receipt', 'receipt-swap');
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+      order.status = newStatus;
+      savePersistedData();
+      renderRekap();
+      showToast(`Status nota diubah ke "${newStatus}"`);
+    }
+
+    function resendOrderToWhatsApp(orderId) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+        buildWhatsAppMessage(order)
+      )}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyReceiptById(orderId) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+      copyText(buildWhatsAppMessage(order), 'Struk digital berhasil disalin!');
+    }
+
+    function reorderFromHistory(orderId) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+      order.items.forEach((item) => {
+        const prod = STORE_CONFIG.products.find((p) => p.id === item.id);
+        if (prod && prod.stock > 0) {
+          state.cart[item.id] = Math.min(prod.stock, (state.cart[item.id] || 0) + item.qty);
+        }
+      });
+      savePersistedData();
+      syncAllUI();
+      navigateTo('pesan');
+      showToast('Item dari nota dimasukkan lagi ke keranjang!');
+    }
+
+    function toggleDeleteOrder(orderId) {
+      if (state.pendingDeleteOrderId === orderId) {
+        state.orders = state.orders.filter((o) => o.id !== orderId);
+        state.pendingDeleteOrderId = null;
+        state.selectedReceiptId = state.orders.length > 0 ? state.orders[0].id : null;
+        savePersistedData();
+        triggerHaptic(16);
+        showToast('Riwayat nota berhasil dihapus');
+        syncAllUI();
+      } else {
+        state.pendingDeleteOrderId = orderId;
+        renderRekap();
+        showToast('Klik "Yakin Hapus?" sekali lagi untuk menghapus nota ini');
+        setTimeout(() => {
+          if (state.pendingDeleteOrderId === orderId) {
+            state.pendingDeleteOrderId = null;
+            renderRekap();
+          }
+        }, 4500);
+      }
+    }
+
+    function shareCollectionFlex() {
+      const ownedIds = new Set();
+      state.orders.forEach((o) => o.items.forEach((i) => ownedIds.add(i.id)));
+      const ownedNames = STORE_CONFIG.products
+        .filter((p) => ownedIds.has(p.id))
+        .map((p) => `✓ ${p.name}`);
+
+      const totalVariants = STORE_CONFIG.products.length;
+      const text =
+        ownedNames.length > 0
+          ? `Koleksi Cranberry Stuff aku udah ${ownedNames.length}/${totalVariants} nih!\n${ownedNames.join('\n')}\nStempel Kolektor: ${Math.min(STORE_CONFIG.stampTarget, state.orders.length)}/${STORE_CONFIG.stampTarget}`
+          : `Lagi ngincer koleksi squishy di Cranberry Stuff (0/${totalVariants}), ada Butter, Coconut Oil, Crunchy Mango berubah warna, sama NeeDoh!`;
+
+      copyText(text, 'Teks pamer koleksi disalin, siap paste ke WA / Story!');
+    }
+
+    // =========================================================================
+    // 10. RENDER PAGE 4: FAQ & QUICK WHATSAPP HELPER
+    // =========================================================================
+    function renderFaq() {
+      const faqList = document.getElementById('faq-list');
+      if (!faqList) return;
+
+      faqList.innerHTML = STORE_CONFIG.faqs
+        .map((item, idx) => {
+          const isOpen = state.openFaqIndex === idx;
+          return `
+            <div class="py-3.5 first:pt-0 last:pb-0">
+              <button onclick="toggleFaq(${idx})" class="w-full flex items-center justify-between gap-3 text-left cursor-pointer group">
+                <span class="font-display font-bold text-xs sm:text-sm text-forest group-hover:text-cranberry transition-colors">
+                  ${escapeHtml(item.q)}
+                </span>
+                <span class="w-7 h-7 rounded-full shrink-0 flex items-center justify-center text-xs font-extrabold transition-transform ${
+                  isOpen ? 'bg-cranberry text-white rotate-180' : 'bg-canvas text-forest'
+                }">
+                  ▾
+                </span>
+              </button>
+              ${
+                isOpen
+                  ? `<p class="text-xs text-forest/75 mt-2.5 pr-8 leading-relaxed">${escapeHtml(item.a)}</p>`
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function toggleFaq(idx) {
+      state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
+      triggerHaptic(8);
+      renderFaq();
+    }
+
+    function openQuickWhatsApp(message) {
+      const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 11. GLOBAL SYNC (BADGES, WISHLIST, FLOATING BAR, CURRENT VIEW)
+    // =========================================================================
+    function updateFloatingCartBar() {
+      const bar = document.getElementById('floating-cart-bar');
+      if (!bar) return;
+
+      const summary = getCartSummary();
+      const shouldShow = state.currentPage === 'katalog' && summary.totalQty > 0;
+      bar.classList.toggle('hidden', !shouldShow);
+
+      if (shouldShow) {
+        const qtyEl = document.getElementById('floating-cart-qty');
+        const totalEl = document.getElementById('floating-cart-total');
+        if (qtyEl) {
+          qtyEl.textContent = summary.bundleApplied
+            ? `${summary.totalQty} pcs • Hemat ${formatRp(summary.discount)} aktif!`
+            : `${summary.totalQty} pcs di keranjang`;
+        }
+        if (totalEl) {
+          totalEl.textContent = formatRp(summary.grandTotal);
+        }
+      }
+    }
+
+    function syncAllUI() {
+      const summary = getCartSummary();
+      const orderCount = state.orders.length;
+
+      // Header Cart & Wishlist Counters
+      const headerCartText = document.getElementById('header-cart-text');
+      if (headerCartText) headerCartText.textContent = `${summary.totalQty} pcs`;
+
+      const headerWishCount = document.getElementById('header-wishlist-count');
+      if (headerWishCount) headerWishCount.textContent = state.wishlist.length;
+
+      // Nav & Dock Cart Badges
+      ['nav-cart-badge', 'dock-cart-badge'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = summary.totalQty;
+        el.classList.toggle('hidden', summary.totalQty === 0);
+      });
+
+      // Nav & Dock Rekap Badges
+      ['nav-rekap-badge', 'dock-rekap-badge'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = orderCount;
+        el.classList.toggle('hidden', orderCount === 0);
+      });
+
+      updateFloatingCartBar();
+
+      if (state.currentPage === 'katalog') renderCatalog();
+      if (state.currentPage === 'pesan') renderCheckout();
+      if (state.currentPage === 'rekap') renderRekap();
+      if (state.currentPage === 'bantuan') renderFaq();
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProductModal();
+    });
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        loadPersistedData();
+        syncAllUI();
+        navigateTo('katalog');
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
